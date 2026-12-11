@@ -1,0 +1,75 @@
+job	script	args
+agr-01-pairs-rev	17_stepc_crossstudy.py	--stepc-dir results/stepc_GDSC1_nz_LPO --train-data data/processed/GDSC1_nz --mode LPO --test GDSC2 --dump-pairs results/pairs --csv results/stepc_xs_GDSC1_nz_LPO_lf.csv
+agr-02-agreement-rev	25_xs_agreement.py	--drevalpy-run results/xs_20261203_1845 --train GDSC1 --mode LPO --test GDSC2 --stepc-pairs results/pairs/xspairs_GDSC1_nz_LPO_GDSC2.csv --cell-map data/drevalpy/GDSC2/cell_line_names.csv
+boot-01-ldo-vslocal	26_boot_vslocal.sh	xsboot_GDSC2_nz_LDO_GDSC1_vslocal xsboot_GDSC2_nz_LDO_GDSC1_seen_vslocal xsboot_GDSC2_nz_LDO_GDSC1_unseen_vslocal
+breadth-01-stepc-b500	07_multiseed_stepc.sh	GDSC2_PRISM_b500 LDO 30 --scaffold-ldo
+breadth-02-stepc-b247	07_multiseed_stepc.sh	GDSC2_PRISM_b247 LDO 30 --scaffold-ldo
+breadth-03-gate-b500	22_merge_check.py	--stepc-dir results/stepc_GDSC2_PRISM_b500_LDO --train-data data/processed/GDSC2_PRISM_b500 --mode LDO --publish
+breadth-04-gate-b247	22_merge_check.py	--stepc-dir results/stepc_GDSC2_PRISM_b247_LDO --train-data data/processed/GDSC2_PRISM_b247 --mode LDO --publish
+fin-01-xs-lco	17_stepc_crossstudy.py	--stepc-dir results/stepc_GDSC2_nz_LCO --train-data data/processed/GDSC2_nz --mode LCO --test GDSC1 --dump-preds-root results --csv results/stepc_xs_GDSC2_nz_LCO.csv --publish
+fin-02-boot-lco-seen	08_paired_bootstrap.py	$DRP_ROOT/results/xsboot_GDSC2_nz_LCO_GDSC1_seen --mode LCO
+fin-03-boot-lco-unseen	08_paired_bootstrap.py	$DRP_ROOT/results/xsboot_GDSC2_nz_LCO_GDSC1_unseen --mode LCO
+fin-04-xs-ldo	17_stepc_crossstudy.py	--stepc-dir results/stepc_GDSC2_nz_LDO_scaffold --train-data data/processed/GDSC2_nz --mode LDO --test GDSC1 --dump-preds-root results --csv results/stepc_xs_GDSC2_nz_LDO.csv --publish
+fin-05-boot-ldo-seen	08_paired_bootstrap.py	$DRP_ROOT/results/xsboot_GDSC2_nz_LDO_GDSC1_seen --mode LDO
+fin-06-boot-ldo-unseen	08_paired_bootstrap.py	$DRP_ROOT/results/xsboot_GDSC2_nz_LDO_GDSC1_unseen --mode LDO
+fin-07-trees-reverse	15_crossstudy.sh	GDSC1 LPO AUC GDSC2
+fin-08-trees-report	16_crossstudy_report.py	--latest --publish
+gate-01-nz-30seed	07_multiseed_stepc.sh	GDSC2_nz LDO 30 --tag scaffold --scaffold-ldo
+gate-02-nz-gate	21_gate.py	--stepc-dir results/stepc_GDSC2_nz_LDO_scaffold --train-data data/processed/GDSC2_nz --mode LDO --publish
+gate-03-nz-boot-ungated	08_paired_bootstrap.py	$DRP_ROOT/results/gate_GDSC2_nz_LDO_gate_vs_ungated --mode LDO
+gate-04-nz-boot-floor	08_paired_bootstrap.py	$DRP_ROOT/results/gate_GDSC2_nz_LDO_gate_vs_floor --mode LDO
+gate-05-prism-lpo	07_multiseed_stepc.sh	GDSC2_PRISM LPO 30
+gate-06-prism-lpo-gate	21_gate.py	--stepc-dir results/stepc_GDSC2_PRISM_LPO --train-data data/processed/GDSC2_PRISM --mode LPO --publish
+gate-07-prism-boot-ungated	08_paired_bootstrap.py	$DRP_ROOT/results/gate_GDSC2_PRISM_LPO_gate_vs_ungated --mode LPO
+gate-08-prism-boot-floor	08_paired_bootstrap.py	$DRP_ROOT/results/gate_GDSC2_PRISM_LPO_gate_vs_floor --mode LPO
+gdsc2-01-prep	06_prepare_stepc_data.py	GDSC2 --gene-list landmark_genes_reduced --drug-features chemberta
+gdsc2-02-stepc-ldo	07_multiseed_stepc.sh	GDSC2 LDO 10 --scaffold-ldo
+gdsc2-03-baseline-ldo-fixed	02_baselines.sh	GDSC2 LDO AUC
+gdsc2-06-stepc-lpo	07_multiseed_stepc.sh	GDSC2 LPO 10
+gdsc2-07-stepc-lco	07_multiseed_stepc.sh	GDSC2 LCO 10
+gdsc2-08-report	05_report.sh	GDSC2
+gdsc2-09-audit	10_audit.py	GDSC2
+gdsc2-10-base-ldo	02_baselines.sh	GDSC2 LDO AUC core
+gdsc2-11-base-lpo	02_baselines.sh	GDSC2 LPO AUC core
+gdsc2-12-base-lco	02_baselines.sh	GDSC2 LCO AUC core
+gdsc2-13-report	05_report.sh	GDSC2
+gdsc2-14-audit	10_audit.py	GDSC2
+gdsc2-15-base-ldo-genes	02_baselines.sh	GDSC2 LDO AUC core
+gdsc2-16-audit	10_audit.py	GDSC2
+gdsc2-17-base-lpo	02_baselines.sh	GDSC2 LPO AUC core
+gdsc2-18-base-lco	02_baselines.sh	GDSC2 LCO AUC core
+gdsc2-19-report	05_report.sh	GDSC2
+gdsc2-20-audit	10_audit.py	GDSC2
+gdsc2-lco	02_baselines.sh	GDSC2 LCO
+gdsc2-ldo	02_baselines.sh	GDSC2 LDO
+gdsc2-lpo	02_baselines.sh	GDSC2 LPO
+gdsc2-report	05_report.sh	GDSC2
+nz-01-prep	06_prepare_stepc_data.py	GDSC2 --out-name GDSC2_nz
+nz-02-audit	19_protocol_check.py	--train-data data/processed/GDSC2_nz
+nz-03-stepc-lco	07_multiseed_stepc.sh	GDSC2_nz LCO 10
+nz-03-stepc-ldo	07_multiseed_stepc.sh	GDSC2_nz LDO 10
+nz-03-stepc-lpo	07_multiseed_stepc.sh	GDSC2_nz LPO 10
+nz-04-crossstudy	17_stepc_crossstudy.py	--stepc-dir results/stepc_GDSC2_nz_LPO --train-data data/processed/GDSC2_nz --mode LPO --test GDSC1 --dump-preds-root results --csv results/stepc_xs_GDSC2_nz_LPO.csv --publish
+prism-01-prep-gdsc2-morgan	06_prepare_stepc_data.py	GDSC2 --drug-features morgan --gene-list landmark_genes_reduced --out-name GDSC2_morgan
+prism-02-stepc-gdsc2-morgan	07_multiseed_stepc.sh	GDSC2_morgan LDO 10 --scaffold-ldo
+prism-03-stepc-merged	07_multiseed_stepc.sh	GDSC2_PRISM LDO 10 --scaffold-ldo
+prism-04-audit	10_audit.py	GDSC2
+prism-05-stepc-merged-lr	07_multiseed_stepc.sh	GDSC2_PRISM LDO 10 --scaffold-ldo --tag lr2e4 --lr 0.0002 --epochs 300 --patience 40
+prism-06-stepc-merged-cap	07_multiseed_stepc.sh	GDSC2_PRISM LDO 10 --scaffold-ldo --tag cap --lr 0.0003 --epochs 300 --patience 40 --d-emb 256 --d-hidden 1024 --dropout 0.3
+prism-07-stepc-merged-30seed	07_multiseed_stepc.sh	GDSC2_PRISM LDO 30 --scaffold-ldo
+repr-01-prep-morgan	06_prepare_stepc_data.py	GDSC2 --drug-features morgan --out-name GDSC2_nz_morgan
+repr-02-stepc	07_multiseed_stepc.sh	GDSC2_nz_morgan LDO 30 --tag scaffold --scaffold-ldo
+repr-03-gate	21_gate.py	--stepc-dir results/stepc_GDSC2_nz_morgan_LDO_scaffold --train-data data/processed/GDSC2_nz_morgan --mode LDO --publish
+rev-01-prep-gdsc1	06_prepare_stepc_data.py	GDSC1 --out-name GDSC1_nz
+rev-02-audit	19_protocol_check.py	--train-data data/processed/GDSC1_nz
+rev-03-stepc-lpo	07_multiseed_stepc.sh	GDSC1_nz LPO 10
+rev-04-crossstudy	17_stepc_crossstudy.py	--stepc-dir results/stepc_GDSC1_nz_LPO --train-data data/processed/GDSC1_nz --mode LPO --test GDSC2 --dump-preds-root results --csv results/stepc_xs_GDSC1_nz_LPO.csv --publish
+rev-05-boot-seen	08_paired_bootstrap.py	$DRP_ROOT/results/xsboot_GDSC1_nz_LPO_GDSC2_seen --mode LPO
+rev-06-boot-unseen	08_paired_bootstrap.py	$DRP_ROOT/results/xsboot_GDSC1_nz_LPO_GDSC2_unseen --mode LPO
+rev-07-boot-morgan-ungated	08_paired_bootstrap.py	$DRP_ROOT/results/gate_GDSC2_nz_morgan_LDO_gate_vs_ungated --mode LDO
+rev-08-boot-morgan-control	08_paired_bootstrap.py	$DRP_ROOT/results/gate_GDSC2_nz_morgan_LDO_ungated_vs_floor --mode LDO
+xs-01-ctrpv2-lpo	15_crossstudy.sh	CTRPv2 LPO AUC GDSC2 GDSC1 CCLE
+xs-02-ctrpv2-lpo	15_crossstudy.sh	CTRPv2 LPO AUC GDSC2 GDSC1 CCLE
+xs-03-report	16_crossstudy_report.py	--latest --publish
+xs-04-gdsc2-gdsc1-lpo	15_crossstudy.sh	GDSC2 LPO AUC GDSC1
+xs-05-report	16_crossstudy_report.py	--latest --publish

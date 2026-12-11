@@ -95,6 +95,13 @@ echo "완료 $DONE/$N seed (실패 $FAILED)"
 
 echo
 echo "########## paired bootstrap ##########"
+# 이전 요약을 지우지 않는다. seed 를 늘려 다시 돌리면 이 디렉터리의 요약이
+# 새 seed 수로 덮어써지는데, 2026-11-30 의 30 seed 실행이 그렇게 10 seed 요약
+# (+0.0000, p=0.929)을 지웠고 2026-12-11 에야 seed 0-9 로 복원했다.
+# 규칙 raw-preserved.
+for f in "$OUT/bootstrap_${MODE}.txt" "$OUT/bootstrap_${MODE}.json"; do
+    [ -e "$f" ] && mv "$f" "${f%.*}.prev_$(date +%Y%m%d_%H%M%S).${f##*.}"
+done
 python "$ROOT/scripts/08_paired_bootstrap.py" "$OUT" --mode "$MODE" \
     --json "$OUT/bootstrap_${MODE}.json" > "$OUT/bootstrap_${MODE}.txt" 2>&1
 BRC=$?

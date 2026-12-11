@@ -444,6 +444,14 @@ def main() -> int:
                     "n": keep,
                 })
 
+    # 모든 seed 가 건너뛰어지면(예: --max-seeds 3 --sigma ensemble 은 앙상블
+    # 불일치를 낼 다른 seed 가 모자라 전부 [skip]) rows 가 비어 열이 없는
+    # DataFrame 이 되고, 아래 tab.which 에서 AttributeError 로 죽었다. 그 대신
+    # 이유를 말하고 0 이 아닌 코드로 끝낸다 -- 빈 표를 성공으로 내지 않는다.
+    if not rows:
+        sys.exit(f"평가된 seed 가 없다 ({len(ckpts)} 개 전부 건너뜀). "
+                 f"--sigma {args.sigma} 는 seed 마다 다른 seed {args.min_other_seeds}개 "
+                 f"이상의 예측이 필요하다 -- --max-seeds 를 늘리거나 --sigma 를 바꿔라.")
     tab = pd.DataFrame(rows)
     cond = pd.DataFrame(cond_rows)
     rc = pd.DataFrame(rc_rows)

@@ -6,8 +6,8 @@ no new predictive model claim: the paper reports where cell-line drug response
 models fail to beat a mean-effects baseline, and how common evaluation choices
 hide that failure.
 
-> **Status:** pre-release, prepared 2026-12-11. Items marked `TODO` must be
-> settled before the repository is made public.
+> **Status:** pre-release (2026-12-11). Remaining before public release:
+> copyright holder in `LICENSE`, `CITATION.cff`, Zenodo DOI.
 
 ## What is here
 
@@ -57,8 +57,12 @@ No data are redistributed here. Sources:
 - DrEvalPy data loaders (GDSC1/GDSC2/CTRPv2/CCLE response, landmark gene lists).
 - PRISM Repurposing secondary screen (DepMap portal; manual download, terms of
   use apply) — merged by `13_merge_prism.py`.
-- `TODO` exact release versions (DepMap release, DrEvalPy data version) from
-  `data/VERSIONS.txt`.
+- DrEvalPy response and feature data: Zenodo concept DOI 10.5281/zenodo.12633909,
+  downloaded through DrEvalPy 1.7.0 loaders (November 2026).
+- IMPROVE benchmark: Zenodo record 15258451 (published 2025-04-21).
+- PRISM Repurposing secondary screen: `secondary-screen-dose-response-curve-parameters.csv`,
+  `secondary-screen-replicate-collapsed-treatment-info.csv`,
+  `secondary-screen-cell-line-info.csv`, sample annotation `repo-sample-annotation-20250818.txt`.
 
 ## Reproducing a table
 
@@ -69,7 +73,8 @@ python scripts/01_fetch_data.py
 # then follow the row of the table above
 ```
 
-`TODO` per-table command lines with the exact arguments used in the paper.
+Exact commands for every table are in `docs/REPRODUCE.md`; the full record of
+executed jobs (script and arguments) is `docs/executed_jobs.tsv`.
 
 ## License and citation
 

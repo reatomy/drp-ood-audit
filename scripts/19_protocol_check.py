@@ -38,6 +38,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -147,6 +148,53 @@ def naive_identity_violations(rows: list[dict], tol: float = 2e-3) -> list[str]:
 
 # ---------------------------------------------------------------------------
 # 규칙 레지스트리 — 데이터다
+def no_clobber(name: str, text: str) -> list[str]:
+    """규칙 raw-preserved: 다음 실행이 원 출력·요약을 지우는 패턴을 찾는다.
+
+    26: 고정 이름 출력 파일을 실행마다 비우는 것 (`: > "$OUT"` + 날짜 없는 OUT).
+    07: bootstrap 요약을 같은 이름으로 다시 쓰면서 이전 것을 보존하지 않는 것.
+    """
+    out = []
+    if re.search(r':\s*>\s*"\$OUT"', text) and not re.search(r'OUT=[^\n]*\$\(date', text):
+        out.append(f"{name}: 고정 이름 출력 파일을 실행마다 비운다 (: > \"$OUT\")")
+    if re.search(r'>\s*"\$OUT/bootstrap_\$\{MODE\}\.txt"', text) and ".prev_" not in text:
+        out.append(f"{name}: bootstrap 요약을 덮어쓰며 이전 것을 보존하지 않는다")
+    return out
+
+
+_CELL = re.compile(r"^\|\s*(?P<name>[^|]+?)\s*\|\s*(?P<part>[^|]+?)\s*\|\s*"
+                   r"(?P<rmse>[-+]\d+\.\d+)[^|]*\|\s*(?P<drug>[-+]\d+\.\d+)")
+
+
+def table_cells(md_text: str) -> dict[tuple[str, str], tuple[float, float]]:
+    """28 형식 요약 표에서 (방향, 부분) -> (RMSE Δ, drug_r Δ)."""
+    cells = {}
+    for line in md_text.splitlines():
+        if m := _CELL.match(line):
+            cells[(m["name"], m["part"])] = (float(m["rmse"]), float(m["drug"]))
+    return cells
+
+
+def summary_drift(summary: dict, raw: dict, tol: float = 5e-5) -> list[str]:
+    """규칙 summary-from-raw: 요약 표의 칸이 원 출력과 다르면 그 칸을 보고한다.
+
+    summary, raw: {(방향, 부분): (RMSE Δ, drug_r Δ)}. 원 출력에 없는 요약 행,
+    요약에 없는 원 출력 행도 문제로 친다 -- 9/12 를 12/12 로 보이게 하는 것도,
+    12/12 중 3개를 빠뜨리는 것도 같은 종류의 드리프트다.
+    """
+    out = []
+    for k in sorted(set(summary) | set(raw)):
+        if k not in raw:
+            out.append(f"{k}: 요약에만 있고 원 출력에 없다")
+        elif k not in summary:
+            out.append(f"{k}: 원 출력에 있는데 요약에 없다")
+        else:
+            for lbl, s, r in zip(("RMSE", "drug_r"), summary[k], raw[k]):
+                if abs(s - r) > tol:
+                    out.append(f"{k} {lbl}: 요약 {s:+.4f} ≠ 원 출력 {r:+.4f}")
+    return out
+
+
 # ---------------------------------------------------------------------------
 @dataclass
 class Rule:
@@ -226,6 +274,17 @@ RULES = [
          "16·17 의 local_floor 가드(구현은 16) · 19:local_floor_missing",
          "Δ 지표가 부호까지 뒤집혀 NaiveCellLineMean 이 "
          "'연구가 바뀌어 좋아졌다'로 읽혔다 (GDSC1→GDSC2, Δfull −0.0426)"),
+    Rule("raw-preserved",
+         "원 출력과 요약을 다음 실행이 덮어쓰지 않는다", "§05-2",
+         "26 은 실행별 파일 · 07 은 이전 요약을 .prev_* 로 보존 · 19:no_clobber",
+         "26 이 boot_vslocal_full.txt 를 비우고 다시 써 LPO·LCO 9개 원 출력이 "
+         "사라졌고, 07 의 30 seed 실행이 10 seed 요약(+0.0000, p=0.929)을 덮어써 "
+         "논문의 핵심 수치가 1차 출처 없는 값으로 판정됐다 (둘 다 2026-12-11 복원)"),
+    Rule("summary-from-raw",
+         "결과 요약 표의 수치는 원 출력에서 생성하고, 원 출력과 대조한다", "§05-2",
+         "28_boot_summary.py · 19:summary_drift (--drift <요약.md> <원 출력...>)",
+         "손으로 옮긴 stepc_boot_vslocal.md 의 세 칸이 원 출력과 달랐다 "
+         "(drug_r −0.1379 → −0.1327, RMSE +0.0317 → +0.0313, '—' → +0.0876)"),
 ]
 
 #: 강제되지 않는 규칙의 허용 개수. 줄이는 방향으로만 바꾼다.
@@ -348,6 +407,36 @@ def self_test() -> int:
     else:
         print("SKIP  16 의 TPM_DATASETS 비교 (import 불가)")
 
+    # raw-preserved
+    chk("no_clobber: 고정 이름을 비우면 잡는다",
+        no_clobber("x", 'OUT="results/a.txt"\n: > "$OUT"\n') != [])
+    chk("no_clobber: 실행별 파일이면 통과",
+        no_clobber("x", 'OUT="results/a_$(date +%s).txt"\n') == [])
+    chk("no_clobber: 요약 덮어쓰기를 잡는다",
+        no_clobber("x", 'python 08 > "$OUT/bootstrap_${MODE}.txt"\n') != [])
+    chk("no_clobber: .prev_ 로 보존하면 통과",
+        no_clobber("x", 'mv a b.prev_1\npython 08 > "$OUT/bootstrap_${MODE}.txt"\n') == [])
+    here = Path(__file__).parent
+    for sh in ("26_boot_vslocal.sh", "07_multiseed_stepc.sh"):
+        p = here / sh
+        chk(f"{sh} 가 raw-preserved 를 지킨다",
+            p.is_file() and no_clobber(sh, p.read_text()) == [])
+    # summary-from-raw
+    md = ("| 방향 · split | 부분 | RMSE | drug_r |\n|---|---|---|---|\n"
+          "| A LPO → B | full | +0.0771 (sd 0.0005) | -0.1327 (sd 0.0050) |\n")
+    cells = table_cells(md)
+    chk("table_cells 가 표 칸을 읽는다", cells == {("A LPO → B", "full"): (0.0771, -0.1327)})
+    chk("summary_drift: 같으면 통과",
+        summary_drift(cells, {("A LPO → B", "full"): (0.0771, -0.1327)}) == [])
+    chk("summary_drift: 옮겨 적기 오류를 잡는다",
+        len(summary_drift(cells, {("A LPO → B", "full"): (0.0771, -0.1379)})) == 1)
+    chk("summary_drift: 요약에서 빠진 행을 잡는다",
+        len(summary_drift(cells, {("A LPO → B", "full"): (0.0771, -0.1327),
+                                  ("A LPO → B", "본 약물"): (0.0313, -0.0049)})) == 1)
+    chk("28 이 원 출력에서 요약을 생성한다",
+        (here / "28_boot_summary.py").is_file()
+        and "def parse" in (here / "28_boot_summary.py").read_text())
+
     print()
     print(f"{sum(ok)}/{len(ok)} 통과")
     return 0 if all(ok) else 1
@@ -359,6 +448,8 @@ def main() -> int:
     ap.add_argument("--run", type=Path, help="drevalpy run dir (검사 일부가 요구)")
     ap.add_argument("--train-data", type=Path, help="data/processed/<DS>")
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--drift", type=Path, nargs="+", metavar=("SUMMARY_MD", "RAW"),
+                    help="28 형식 요약 표와 08 원 출력들을 대조한다 (규칙 summary-from-raw)")
     args = ap.parse_args()
 
     if args.self_test:
@@ -417,6 +508,25 @@ def main() -> int:
                                     f"(특징 사용 모델의 열은 무효)")
                 else:
                     print(f"[{train}/{md.name} → {t}] 스케일 호환 OK")
+
+    if args.drift:
+        if len(args.drift) < 2:
+            problems.append("--drift 는 요약 표 하나와 원 출력 하나 이상이 필요하다")
+        else:
+            m28 = load_sibling("28_boot_summary.py", "boot_summary_28")
+            if m28 is None:
+                problems.append("--drift: 28_boot_summary.py 를 불러올 수 없다")
+            else:
+                blocks = {}
+                for f in args.drift[1:]:
+                    blocks.update(m28.parse(f)[0])
+                raw = {m28.label(d)[:2]: (float(b["RMSE"]["mean"]), float(b["drug_r"]["mean"]))
+                       for d, b in blocks.items()}
+                summ = table_cells(args.drift[0].read_text(encoding="utf-8"))
+                drift = summary_drift(summ, raw)
+                print(f"[drift] {args.drift[0].name}: 요약 {len(summ)}행 · 원 출력 {len(raw)}행 · "
+                      f"불일치 {len(drift)}")
+                problems += [f"drift: {d}" for d in drift]
 
     print()
     if len(unenforced) > PROTOCOL_BASELINE:

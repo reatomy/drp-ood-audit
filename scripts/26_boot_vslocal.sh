@@ -21,8 +21,10 @@ else
     mapfile -t dirs < <(cd results && ls -d xsboot_*_vslocal 2>/dev/null)
 fi
 
-OUT="results/boot_vslocal_full.txt"
-: > "$OUT"
+# 실행마다 새 파일. 예전에는 고정 이름 results/boot_vslocal_full.txt 를 실행마다
+# 비우고(: > "$OUT") 다시 썼고, 2026-12-09 LDO 실행이 LPO·LCO 9개의 원 출력을
+# 지웠다 -- 요약 표만 남고 그 근거는 사라졌다 (2026-12-11 재생성). 규칙 raw-preserved.
+OUT="results/boot_vslocal_full_$(date +%Y%m%d_%H%M%S).txt"
 rc_all=0
 for d in "${dirs[@]}"; do
     p="results/${d#results/}"
