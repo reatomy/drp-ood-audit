@@ -1,0 +1,59 @@
+# job   : xs-05-report
+# script: 16_crossstudy_report.py
+# args  : --latest --publish
+# host  : analysis-server
+# start : 2026-11-28T10:33:05+09:00
+
+--latest -> $DRP_ROOT/results/xs_20261128_0325
+
+==============================================================================
+GDSC2 / LPO — cross-study 일반화
+==============================================================================
+
+--- rmse  (낮을수록 좋다) ---
+  model                           within     GDSC1    Δfull   Δmatch
+  GradientBoosting                0.0975   0.2059   +0.1084  +0.0991
+  MultiViewLightGBM               0.0969   0.2047   +0.1078  +0.0985
+  MultiViewXGBoost                0.0906   0.2044   +0.1138  +0.1055
+  NaiveCellLineMeanPredictor      0.1499   0.2118   +0.0619  +0.0523
+  NaiveDrugMeanPredictor          0.1064   0.2101   +0.1037  +0.0937
+  NaiveMeanEffectsPredictor       0.1020   0.2079   +0.1059  +0.0968
+  NaiveTissueDrugMeanPredictor    0.0991   0.2101   +0.1110  +0.1019
+  RandomForest                    0.0957   0.2066   +0.1109  +0.1018
+    Δ: 양수 = 연구가 바뀌면서 나빠졌다.  Δmatch 는 within 쪽을
+    해당 cross-study 파일의 약물로 제한한 값과 비교한 것이다.
+
+--- drug_r  (높을수록 좋다) ---
+  model                           within     GDSC1    Δfull   Δmatch
+  GradientBoosting                0.3023   0.2037   +0.0985  +0.1258
+  MultiViewLightGBM               0.3189   0.2027   +0.1162  +0.1393
+  MultiViewXGBoost                0.3962   0.2057   +0.1905  +0.2170
+  NaiveCellLineMeanPredictor      0.2469   0.1872   +0.0597  +0.0880
+  NaiveDrugMeanPredictor             nan      nan         —        —
+  NaiveMeanEffectsPredictor       0.2469   0.1882   +0.0587  +0.0870
+  NaiveTissueDrugMeanPredictor    0.2721   0.1654   +0.1066  +0.1359
+  RandomForest                    0.3307   0.1706   +0.1601  +0.1875
+
+--- cell_r  (높을수록 좋다) ---
+  model                           within     GDSC1    Δfull   Δmatch
+  GradientBoosting                0.7446   0.2185   +0.5261  +0.4857
+  MultiViewLightGBM               0.7470   0.2221   +0.5249  +0.4860
+  MultiViewXGBoost                0.7739   0.2329   +0.5410  +0.5088
+  NaiveCellLineMeanPredictor         nan      nan         —        —
+  NaiveDrugMeanPredictor          0.7337   0.2000   +0.5337  +0.4911
+  NaiveMeanEffectsPredictor       0.7337   0.2000   +0.5337  +0.4911
+  NaiveTissueDrugMeanPredictor    0.7593   0.1945   +0.5648  +0.5305
+  RandomForest                    0.7610   0.2256   +0.5354  +0.4995
+
+  GDSC1: floor rmse 0.2079 · 최고 MultiViewXGBoost 0.2044 → floor 아래
+      (n=236326, 약물 378, 세포주 970)
+
+fold 수와 floor 존재 확인 — 이상 없음.
+
+읽는 순서: ① cross-study 절대 점수가 floor 아래인가  ② Δmatch 가 모델 간
+다른가 (덜 떨어지는 모델이 진짜 주장거리다)  ③ CCLE 는 약물 24개라 참고용.
+
+published: $DRP_ROOT/control-jobd/results/crossstudy_GDSC2_LPO.md
+
+# end   : 2026-11-28T10:33:35+09:00
+# rc    : 0  (30s)

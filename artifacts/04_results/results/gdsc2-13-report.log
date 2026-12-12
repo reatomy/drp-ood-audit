@@ -1,0 +1,72 @@
+# job   : gdsc2-13-report
+# script: 05_report.sh
+# args  : GDSC2
+# host  : analysis-server
+# start : 2026-11-19T08:47:48+09:00
+
+dataset : GDSC2
+min_n   : 5
+  LCO  <- $DRP_ROOT/results/base_20261119_0244/base_20261119_0244/GDSC2
+  LPO  <- $DRP_ROOT/results/base_20261118_2035/base_20261118_2035/GDSC2
+  LDO  <- $DRP_ROOT/results/base_20261118_1430/base_20261118_1430/GDSC2
+
+============================================================================================
+LPO   (낮은 RMSE 순 · 최대 7-fold 평균 ± 표준편차)
+============================================================================================
+model                                     RMSE          drug_r          cell_r  vs floor
+--------------------------------------------------------------------------------------------
+MultiViewXGBoost                0.0945±0.0006  0.3422±0.0046  0.7579±0.0030  ↓0.0076
+RandomForest                    0.0987±0.0006  0.2733±0.0055  0.7513±0.0029  ↓0.0033
+NaiveTissueDrugMeanPredictor    0.0991±0.0005  0.2721±0.0038  0.7593±0.0024  ↓0.0029
+MultiViewLightGBM               0.0992±0.0007  0.2800±0.0041  0.7432±0.0027  ↓0.0028
+GradientBoosting                0.0997±0.0007  0.2651±0.0047  0.7415±0.0032  ↓0.0023
+NaiveMeanEffectsPredictor       0.1020±0.0005  0.2469±0.0044  0.7337±0.0031    <<< FLOOR
+NaiveDrugMeanPredictor          0.1064±0.0005     nan±nan     0.7337±0.0031  ↑0.0044  (floor 못 넘음)
+NaiveCellLineMeanPredictor      0.1499±0.0011  0.2469±0.0044     nan±nan     ↑0.0479  (floor 못 넘음)
+
+  floor(NaiveMeanEffects): RMSE 0.1020 · drug_r 0.2469
+  split 그룹 수: 약물 287개 · 세포주 967개 (fold당 5행 이상인 그룹)
+  점수화된 그룹 수는 모델마다 다르다 — 그룹 안에서 예측이 상수인 모델은 그 그룹에서 상관계수가 정의되지 않아 제외된다.
+
+============================================================================================
+LCO   (낮은 RMSE 순 · 최대 7-fold 평균 ± 표준편차)
+============================================================================================
+model                                     RMSE          drug_r          cell_r  vs floor
+--------------------------------------------------------------------------------------------
+NaiveTissueDrugMeanPredictor    0.0990±0.0016  0.2693±0.0181  0.7746±0.0072  ↓0.0064
+RandomForest                    0.1007±0.0024  0.2166±0.0139  0.7633±0.0109  ↓0.0047
+MultiViewXGBoost                0.1008±0.0024  0.2096±0.0128  0.7643±0.0111  ↓0.0046
+MultiViewLightGBM               0.1030±0.0024  0.1518±0.0194  0.7554±0.0116  ↓0.0024
+GradientBoosting                0.1031±0.0025  0.1378±0.0146  0.7544±0.0116  ↓0.0023
+NaiveMeanEffectsPredictor       0.1054±0.0024  0.0870±0.0172  0.7476±0.0109    <<< FLOOR
+NaiveDrugMeanPredictor          0.1063±0.0025     nan±nan     0.7476±0.0109  ↑0.0009  (floor 못 넘음)
+NaiveCellLineMeanPredictor      0.1527±0.0013     nan±nan        nan±nan     ↑0.0474  (floor 못 넘음)
+
+  floor(NaiveMeanEffects): RMSE 0.1054 · drug_r 0.0870
+  split 그룹 수: 약물 287개 · 세포주 138개 (fold당 5행 이상인 그룹)
+  점수화된 그룹 수는 모델마다 다르다 — 그룹 안에서 예측이 상수인 모델은 그 그룹에서 상관계수가 정의되지 않아 제외된다.
+
+============================================================================================
+LDO   (낮은 RMSE 순 · 최대 7-fold 평균 ± 표준편차)
+============================================================================================
+model                                     RMSE          drug_r          cell_r  vs floor
+--------------------------------------------------------------------------------------------
+NaiveCellLineMeanPredictor      0.1490±0.0176  0.2467±0.0330     nan±nan     ↑0.0000  (floor 못 넘음)
+NaiveMeanEffectsPredictor       0.1490±0.0176  0.2467±0.0330     nan±nan       <<< FLOOR
+NaiveDrugMeanPredictor          0.1520±0.0176     nan±nan        nan±nan     ↑0.0030  (floor 못 넘음)
+NaiveTissueDrugMeanPredictor    0.1520±0.0176     nan±nan        nan±nan     ↑0.0030  (floor 못 넘음)
+MultiViewLightGBM               0.1565±0.0166  0.2093±0.0363  0.0833±0.1067  ↑0.0074  (floor 못 넘음)
+MultiViewXGBoost                0.1584±0.0156  0.2376±0.0274  0.0833±0.0775  ↑0.0094  (floor 못 넘음)
+GradientBoosting                0.1589±0.0163  0.1410±0.0777  0.0669±0.1051  ↑0.0099  (floor 못 넘음)
+RandomForest                    0.1723±0.0191  0.0782±0.0451  0.0711±0.1096  ↑0.0233  (floor 못 넘음)
+
+  floor(NaiveMeanEffects): RMSE 0.1490 · drug_r 0.2467
+  split 그룹 수: 약물 41개 · 세포주 967개 (fold당 5행 이상인 그룹)
+  점수화된 그룹 수는 모델마다 다르다 — 그룹 안에서 예측이 상수인 모델은 그 그룹에서 상관계수가 정의되지 않아 제외된다.
+
+wrote $DRP_ROOT/results/baseline_GDSC2.csv
+
+published: control/results/baseline_GDSC2.md
+
+# end   : 2026-11-19T08:48:29+09:00
+# rc    : 0  (41s)

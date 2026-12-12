@@ -1,0 +1,112 @@
+# job   : fin-06-boot-ldo-unseen
+# script: 08_paired_bootstrap.py
+# args  : $DRP_ROOT/results/xsboot_GDSC2_nz_LDO_GDSC1_unseen --mode LDO
+# host  : analysis-server
+# start : 2026-12-03T18:26:13+09:00
+
+30 seed(s) for LDO: 0, 1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 3, 4, 5, 6, 7, 8, 9
+
+--- seed 0  (145,969 test rows) ---
+  RMSE    naive 0.2136 -> model 0.2148   Δ +0.0012  95% CI [+0.0011, +0.0012]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2032 -> model 0.2014   Δ -0.0017  95% CI [-0.0055, +0.0020]  P(better)=0.17  불명확
+--- seed 1  (145,969 test rows) ---
+  RMSE    naive 0.2180 -> model 0.2178   Δ -0.0002  95% CI [-0.0003, -0.0002]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2019 -> model 0.1953   Δ -0.0065  95% CI [-0.0130, +0.0002]  P(better)=0.03  불명확
+--- seed 10  (145,969 test rows) ---
+  RMSE    naive 0.2151 -> model 0.2166   Δ +0.0014  95% CI [+0.0014, +0.0015]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2035 -> model 0.1895   Δ -0.0140  95% CI [-0.0179, -0.0102]  P(better)=0.00  유의하게 열세
+--- seed 11  (145,969 test rows) ---
+  RMSE    naive 0.2135 -> model 0.2149   Δ +0.0014  95% CI [+0.0013, +0.0015]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2117 -> model 0.1870   Δ -0.0246  95% CI [-0.0360, -0.0133]  P(better)=0.00  유의하게 열세
+--- seed 12  (145,969 test rows) ---
+  RMSE    naive 0.2138 -> model 0.2149   Δ +0.0011  95% CI [+0.0011, +0.0011]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2148 -> model 0.1895   Δ -0.0251  95% CI [-0.0314, -0.0187]  P(better)=0.00  유의하게 열세
+--- seed 13  (145,969 test rows) ---
+  RMSE    naive 0.2139 -> model 0.2147   Δ +0.0008  95% CI [+0.0007, +0.0008]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2114 -> model 0.2087   Δ -0.0027  95% CI [-0.0064, +0.0012]  P(better)=0.08  불명확
+--- seed 14  (145,969 test rows) ---
+  RMSE    naive 0.2141 -> model 0.2153   Δ +0.0012  95% CI [+0.0011, +0.0013]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2057 -> model 0.1595   Δ -0.0461  95% CI [-0.0615, -0.0314]  P(better)=0.00  유의하게 열세
+--- seed 15  (145,969 test rows) ---
+  RMSE    naive 0.2134 -> model 0.2135   Δ +0.0001  95% CI [+0.0001, +0.0002]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2081 -> model 0.2077   Δ -0.0005  95% CI [-0.0052, +0.0041]  P(better)=0.42  불명확
+--- seed 16  (145,969 test rows) ---
+  RMSE    naive 0.2134 -> model 0.2135   Δ +0.0000  95% CI [+0.0000, +0.0001]  P(better)=0.02  유의하게 열세
+  drug_r  naive 0.2118 -> model 0.2125   Δ +0.0007  95% CI [-0.0039, +0.0056]  P(better)=0.61  불명확
+--- seed 17  (145,969 test rows) ---
+  RMSE    naive 0.2152 -> model 0.2167   Δ +0.0015  95% CI [+0.0013, +0.0018]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2028 -> model 0.1564   Δ -0.0471  95% CI [-0.0663, -0.0271]  P(better)=0.00  유의하게 열세
+--- seed 18  (145,969 test rows) ---
+  RMSE    naive 0.2123 -> model 0.2124   Δ +0.0001  95% CI [-0.0000, +0.0002]  P(better)=0.11  불명확
+  drug_r  naive 0.2116 -> model 0.1768   Δ -0.0347  95% CI [-0.0521, -0.0182]  P(better)=0.00  유의하게 열세
+--- seed 19  (145,969 test rows) ---
+  RMSE    naive 0.2119 -> model 0.2121   Δ +0.0002  95% CI [+0.0002, +0.0002]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2079 -> model 0.1989   Δ -0.0090  95% CI [-0.0117, -0.0062]  P(better)=0.00  유의하게 열세
+--- seed 2  (145,969 test rows) ---
+  RMSE    naive 0.2134 -> model 0.2134   Δ -0.0000  95% CI [-0.0001, +0.0001]  P(better)=0.61  불명확
+  drug_r  naive 0.2024 -> model 0.2025   Δ +0.0001  95% CI [-0.0087, +0.0088]  P(better)=0.51  불명확
+--- seed 20  (145,969 test rows) ---
+  RMSE    naive 0.2123 -> model 0.2150   Δ +0.0027  95% CI [+0.0025, +0.0029]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2119 -> model 0.1636   Δ -0.0480  95% CI [-0.0696, -0.0280]  P(better)=0.00  유의하게 열세
+--- seed 21  (145,969 test rows) ---
+  RMSE    naive 0.2156 -> model 0.2154   Δ -0.0001  95% CI [-0.0004, +0.0001]  P(better)=0.91  불명확
+  drug_r  naive 0.1999 -> model 0.1429   Δ -0.0567  95% CI [-0.0786, -0.0362]  P(better)=0.00  유의하게 열세
+--- seed 22  (145,969 test rows) ---
+  RMSE    naive 0.2147 -> model 0.2184   Δ +0.0037  95% CI [+0.0034, +0.0040]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2109 -> model 0.1374   Δ -0.0734  95% CI [-0.0958, -0.0518]  P(better)=0.00  유의하게 열세
+--- seed 23  (145,969 test rows) ---
+  RMSE    naive 0.2120 -> model 0.2118   Δ -0.0001  95% CI [-0.0002, -0.0001]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2063 -> model 0.2087   Δ +0.0023  95% CI [-0.0009, +0.0056]  P(better)=0.93  불명확
+--- seed 24  (145,969 test rows) ---
+  RMSE    naive 0.2129 -> model 0.2121   Δ -0.0008  95% CI [-0.0009, -0.0007]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2112 -> model 0.2124   Δ +0.0012  95% CI [-0.0050, +0.0070]  P(better)=0.66  불명확
+--- seed 25  (145,969 test rows) ---
+  RMSE    naive 0.2149 -> model 0.2142   Δ -0.0007  95% CI [-0.0007, -0.0007]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2075 -> model 0.2082   Δ +0.0008  95% CI [-0.0008, +0.0024]  P(better)=0.83  불명확
+--- seed 26  (145,969 test rows) ---
+  RMSE    naive 0.2154 -> model 0.2149   Δ -0.0005  95% CI [-0.0005, -0.0005]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2081 -> model 0.2059   Δ -0.0023  95% CI [-0.0062, +0.0015]  P(better)=0.12  불명확
+--- seed 27  (145,969 test rows) ---
+  RMSE    naive 0.2143 -> model 0.2141   Δ -0.0002  95% CI [-0.0002, -0.0001]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2089 -> model 0.2020   Δ -0.0069  95% CI [-0.0129, -0.0012]  P(better)=0.01  유의하게 열세
+--- seed 28  (145,969 test rows) ---
+  RMSE    naive 0.2127 -> model 0.2127   Δ -0.0001  95% CI [-0.0001, -0.0000]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2145 -> model 0.2155   Δ +0.0010  95% CI [-0.0007, +0.0027]  P(better)=0.88  불명확
+--- seed 29  (145,969 test rows) ---
+  RMSE    naive 0.2116 -> model 0.2111   Δ -0.0005  95% CI [-0.0006, -0.0005]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2203 -> model 0.2222   Δ +0.0020  95% CI [-0.0012, +0.0052]  P(better)=0.89  불명확
+--- seed 3  (145,969 test rows) ---
+  RMSE    naive 0.2161 -> model 0.2176   Δ +0.0016  95% CI [+0.0014, +0.0018]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.1953 -> model 0.1624   Δ -0.0332  95% CI [-0.0521, -0.0150]  P(better)=0.00  유의하게 열세
+--- seed 4  (145,969 test rows) ---
+  RMSE    naive 0.2125 -> model 0.2146   Δ +0.0022  95% CI [+0.0020, +0.0023]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.1979 -> model 0.1568   Δ -0.0415  95% CI [-0.0601, -0.0235]  P(better)=0.00  유의하게 열세
+--- seed 5  (145,969 test rows) ---
+  RMSE    naive 0.2111 -> model 0.2130   Δ +0.0020  95% CI [+0.0019, +0.0020]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2088 -> model 0.1727   Δ -0.0361  95% CI [-0.0472, -0.0252]  P(better)=0.00  유의하게 열세
+--- seed 6  (145,969 test rows) ---
+  RMSE    naive 0.2133 -> model 0.2129   Δ -0.0004  95% CI [-0.0004, -0.0003]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2061 -> model 0.2003   Δ -0.0059  95% CI [-0.0161, +0.0035]  P(better)=0.12  불명확
+--- seed 7  (145,969 test rows) ---
+  RMSE    naive 0.2132 -> model 0.2125   Δ -0.0007  95% CI [-0.0008, -0.0006]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2111 -> model 0.2139   Δ +0.0028  95% CI [-0.0037, +0.0101]  P(better)=0.78  불명확
+--- seed 8  (145,969 test rows) ---
+  RMSE    naive 0.2142 -> model 0.2146   Δ +0.0005  95% CI [+0.0004, +0.0005]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2020 -> model 0.1946   Δ -0.0074  95% CI [-0.0095, -0.0054]  P(better)=0.00  유의하게 열세
+--- seed 9  (145,969 test rows) ---
+  RMSE    naive 0.2125 -> model 0.2128   Δ +0.0002  95% CI [+0.0002, +0.0003]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2091 -> model 0.2126   Δ +0.0034  95% CI [+0.0025, +0.0043]  P(better)=1.00  유의하게 우세
+
+==============================================================================
+LDO — 30개 seed 종합 (각 seed는 다른 split + 다른 초기화)
+==============================================================================
+  RMSE     Δ 평균 +0.0006  (seed 간 표준편차 0.0011)  모델 우세 12/30 seed  · 1-표본 t 검정 p=0.007
+  drug_r   Δ 평균 -0.0170  (seed 간 표준편차 0.0217)  모델 우세 9/30 seed  · 1-표본 t 검정 p=0.000
+
+  seed 내 bootstrap에서 유의: RMSE 10/30 · drug_r 1/30
+
+  판정: 없음 — 차이가 split·초기화 변동 안에 있다.
+  (근거: 우세 12/30 · t p=0.007 · 부호검정 p=0.362 · seed 내 유의 10/30)
+
+# end   : 2026-12-03T18:45:46+09:00
+# rc    : 0  (1173s)

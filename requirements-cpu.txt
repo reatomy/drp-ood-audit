@@ -1,0 +1,9 @@
+# requirements-cpu.txt — minimal environment for the CPU-only reproducibility
+# checks (19_protocol_check --self-test / --drift, 27_xs_localfloor_boot
+# --self-test, 28_boot_summary, 29_exact_pvalues) and the figure script
+# (figures/make_figures.py). Versions match the server freeze
+# (requirements-eval.lock). Installs on macOS / Linux / Windows, no GPU.
+numpy==2.5.4
+pandas==2.3.3
+scipy==1.18.1
+matplotlib==3.11.2

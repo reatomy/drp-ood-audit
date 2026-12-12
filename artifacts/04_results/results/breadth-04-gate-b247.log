@@ -1,0 +1,47 @@
+# job   : breadth-04-gate-b247
+# script: 22_merge_check.py
+# args  : --stepc-dir results/stepc_GDSC2_PRISM_b247_LDO --train-data data/processed/GDSC2_PRISM_b247 --mode LDO --publish
+# host  : analysis-server
+# start : 2026-12-03T16:56:49+09:00
+
+$DRP_ROOT/venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+$DRP_ROOT/venv/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+입력     : GDSC2_PRISM_b247 · 약물 247 · 라벨 sd 1.0040
+출처 규칙: pairs.parquet 의 'dataset' 컬럼
+           GDSC2 출처 247 · PRISM 출처 0
+seed     : 30개 · scaffold=True
+
+==============================================================================
+병합 가설 검정 — GDSC2_PRISM_b247 / LDO
+==============================================================================
+
+--- 검정 1: ens_sd 가 출처와 연관되는가 ---
+  GDSC2 출처  ens_sd 중앙값 0.1126 (n=1,176,529)
+  PRISM 출처  ens_sd 중앙값 nan (n=0)
+    분위   PRISM 비율   advantage 평균          n
+     0      0.000        -0.0104    235,306
+     1      0.000        -0.0101    235,306
+     2      0.000        -0.0098    235,305
+     3      0.000        -0.0052    235,306
+     4      0.000        +0.0143    235,306
+  상위 분위가 PRISM 에 몰리고 advantage 도 거기 몰리면, 게이트는
+  불확실성이 아니라 출처를 켠 것이다.
+
+--- 검정 2 (결정적): 출처 안에서 게이트를 돌리면 ---
+            범위     floor       무조건       조건부       게이트−무조건      우세
+        전체(합침)    0.9075    0.9059    0.8997       -0.0062   22/30
+     GDSC2 출처만    0.9075    0.9059    0.8997       -0.0062   22/30
+     PRISM 출처만 (seed 가 모자라 계산 불가)
+
+  판정 기준: 출처 안에서 게이트−무조건 이 0 에 붙고 합쳤을 때만 음수면,
+  효과는 출처 간 차이이고 병합의 산물이다 (Simpson 형). 출처 안에서도
+  음수가 유지되면 병합 가설은 틀렸고 비재현의 이유는 다른 데 있다.
+
+  seed 평균이다. 주장하려면 08_paired_bootstrap.py 를 거쳐야 한다.
+
+published: $DRP_ROOT/control-jobd/results/mergecheck_GDSC2_PRISM_b247_LDO.md
+
+# end   : 2026-12-03T16:57:09+09:00
+# rc    : 0  (20s)

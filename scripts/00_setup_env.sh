@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Environment setup for the DRP project on ana101.
+# Environment setup for the DRP project on the analysis server.
 # Target: NVIDIA RTX PRO 5000 Blackwell (GB202GL, sm_120 / compute capability 12.0)
 #
 # Run:  bash 00_setup_env.sh

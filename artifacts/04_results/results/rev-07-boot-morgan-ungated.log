@@ -1,0 +1,112 @@
+# job   : rev-07-boot-morgan-ungated
+# script: 08_paired_bootstrap.py
+# args  : $DRP_ROOT/results/gate_GDSC2_nz_morgan_LDO_gate_vs_ungated --mode LDO
+# host  : analysis-server
+# start : 2026-12-03T17:50:05+09:00
+
+30 seed(s) for LDO: 0, 1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 3, 4, 5, 6, 7, 8, 9
+
+--- seed 0  (20,305 test rows) ---
+  RMSE    naive 0.1305 -> model 0.1299   Δ -0.0007  95% CI [-0.0009, -0.0004]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2175 -> model 0.2352   Δ +0.0178  95% CI [+0.0048, +0.0322]  P(better)=1.00  유의하게 우세
+--- seed 1  (21,006 test rows) ---
+  RMSE    naive 0.1745 -> model 0.1730   Δ -0.0015  95% CI [-0.0020, -0.0010]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3210 -> model 0.3734   Δ +0.0533  95% CI [-0.0253, +0.1295]  P(better)=0.91  불명확
+--- seed 10  (18,979 test rows) ---
+  RMSE    naive 0.1247 -> model 0.1257   Δ +0.0010  95% CI [+0.0006, +0.0014]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2671 -> model 0.2491   Δ -0.0177  95% CI [-0.0508, +0.0144]  P(better)=0.14  불명확
+--- seed 11  (20,923 test rows) ---
+  RMSE    naive 0.1222 -> model 0.1227   Δ +0.0005  95% CI [+0.0002, +0.0008]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2998 -> model 0.2819   Δ -0.0178  95% CI [-0.0593, +0.0272]  P(better)=0.21  불명확
+--- seed 12  (17,593 test rows) ---
+  RMSE    naive 0.1412 -> model 0.1412   Δ +0.0000  95% CI [-0.0001, +0.0002]  P(better)=0.45  불명확
+  drug_r  naive 0.2694 -> model 0.2753   Δ +0.0060  95% CI [-0.0003, +0.0124]  P(better)=0.96  불명확
+--- seed 13  (18,649 test rows) ---
+  RMSE    naive 0.1343 -> model 0.1338   Δ -0.0005  95% CI [-0.0008, -0.0002]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3779 -> model 0.3748   Δ -0.0040  95% CI [-0.0444, +0.0456]  P(better)=0.40  불명확
+--- seed 14  (18,999 test rows) ---
+  RMSE    naive 0.1250 -> model 0.1219   Δ -0.0031  95% CI [-0.0038, -0.0025]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2308 -> model 0.2608   Δ +0.0297  95% CI [-0.0285, +0.0908]  P(better)=0.82  불명확
+--- seed 15  (20,425 test rows) ---
+  RMSE    naive 0.1360 -> model 0.1349   Δ -0.0010  95% CI [-0.0016, -0.0005]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2441 -> model 0.2486   Δ +0.0036  95% CI [-0.0430, +0.0556]  P(better)=0.55  불명확
+--- seed 16  (16,027 test rows) ---
+  RMSE    naive 0.1215 -> model 0.1178   Δ -0.0037  95% CI [-0.0044, -0.0030]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.1945 -> model 0.2224   Δ +0.0283  95% CI [-0.0295, +0.0992]  P(better)=0.79  불명확
+--- seed 17  (19,265 test rows) ---
+  RMSE    naive 0.1264 -> model 0.1227   Δ -0.0038  95% CI [-0.0043, -0.0033]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2045 -> model 0.2250   Δ +0.0205  95% CI [-0.0476, +0.1012]  P(better)=0.69  불명확
+--- seed 18  (18,812 test rows) ---
+  RMSE    naive 0.1443 -> model 0.1450   Δ +0.0007  95% CI [+0.0005, +0.0009]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2088 -> model 0.1980   Δ -0.0104  95% CI [-0.0401, +0.0164]  P(better)=0.26  불명확
+--- seed 19  (18,033 test rows) ---
+  RMSE    naive 0.1256 -> model 0.1248   Δ -0.0007  95% CI [-0.0010, -0.0005]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.1183 -> model 0.1205   Δ +0.0028  95% CI [-0.0391, +0.0431]  P(better)=0.56  불명확
+--- seed 2  (18,824 test rows) ---
+  RMSE    naive 0.1470 -> model 0.1469   Δ -0.0001  95% CI [-0.0004, +0.0002]  P(better)=0.78  불명확
+  drug_r  naive 0.2170 -> model 0.2039   Δ -0.0134  95% CI [-0.0418, +0.0129]  P(better)=0.17  불명확
+--- seed 20  (17,644 test rows) ---
+  RMSE    naive 0.1494 -> model 0.1477   Δ -0.0017  95% CI [-0.0021, -0.0012]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2126 -> model 0.2072   Δ -0.0063  95% CI [-0.0625, +0.0463]  P(better)=0.43  불명확
+--- seed 21  (20,595 test rows) ---
+  RMSE    naive 0.1643 -> model 0.1641   Δ -0.0001  95% CI [-0.0004, +0.0001]  P(better)=0.85  불명확
+  drug_r  naive 0.3175 -> model 0.3236   Δ +0.0059  95% CI [-0.0303, +0.0463]  P(better)=0.61  불명확
+--- seed 22  (18,436 test rows) ---
+  RMSE    naive 0.1490 -> model 0.1483   Δ -0.0006  95% CI [-0.0010, -0.0003]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2710 -> model 0.2826   Δ +0.0114  95% CI [-0.0245, +0.0507]  P(better)=0.73  불명확
+--- seed 23  (20,351 test rows) ---
+  RMSE    naive 0.1276 -> model 0.1268   Δ -0.0008  95% CI [-0.0010, -0.0006]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.1846 -> model 0.2156   Δ +0.0312  95% CI [+0.0058, +0.0620]  P(better)=0.99  유의하게 우세
+--- seed 24  (16,919 test rows) ---
+  RMSE    naive 0.1322 -> model 0.1312   Δ -0.0010  95% CI [-0.0014, -0.0006]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2461 -> model 0.2613   Δ +0.0158  95% CI [-0.0239, +0.0606]  P(better)=0.77  불명확
+--- seed 25  (18,623 test rows) ---
+  RMSE    naive 0.1433 -> model 0.1405   Δ -0.0028  95% CI [-0.0034, -0.0021]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2013 -> model 0.2005   Δ -0.0009  95% CI [-0.0701, +0.0672]  P(better)=0.50  불명확
+--- seed 26  (17,150 test rows) ---
+  RMSE    naive 0.1242 -> model 0.1235   Δ -0.0007  95% CI [-0.0009, -0.0004]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2362 -> model 0.2191   Δ -0.0168  95% CI [-0.0296, -0.0055]  P(better)=0.00  유의하게 열세
+--- seed 27  (23,446 test rows) ---
+  RMSE    naive 0.1304 -> model 0.1278   Δ -0.0025  95% CI [-0.0030, -0.0021]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2282 -> model 0.2463   Δ +0.0187  95% CI [-0.0166, +0.0591]  P(better)=0.83  불명확
+--- seed 28  (17,535 test rows) ---
+  RMSE    naive 0.1228 -> model 0.1225   Δ -0.0003  95% CI [-0.0009, +0.0003]  P(better)=0.81  불명확
+  drug_r  naive 0.2529 -> model 0.2507   Δ -0.0023  95% CI [-0.0491, +0.0506]  P(better)=0.44  불명확
+--- seed 29  (23,542 test rows) ---
+  RMSE    naive 0.1385 -> model 0.1387   Δ +0.0002  95% CI [-0.0000, +0.0004]  P(better)=0.07  불명확
+  drug_r  naive 0.2004 -> model 0.2060   Δ +0.0055  95% CI [-0.0181, +0.0313]  P(better)=0.66  불명확
+--- seed 3  (18,352 test rows) ---
+  RMSE    naive 0.1707 -> model 0.1699   Δ -0.0008  95% CI [-0.0013, -0.0004]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3018 -> model 0.3429   Δ +0.0404  95% CI [-0.0134, +0.1015]  P(better)=0.92  불명확
+--- seed 4  (20,331 test rows) ---
+  RMSE    naive 0.1514 -> model 0.1497   Δ -0.0017  95% CI [-0.0019, -0.0014]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2550 -> model 0.2971   Δ +0.0426  95% CI [+0.0071, +0.0801]  P(better)=0.99  유의하게 우세
+--- seed 5  (22,316 test rows) ---
+  RMSE    naive 0.1571 -> model 0.1559   Δ -0.0013  95% CI [-0.0016, -0.0009]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2237 -> model 0.2397   Δ +0.0157  95% CI [-0.0194, +0.0577]  P(better)=0.77  불명확
+--- seed 6  (18,626 test rows) ---
+  RMSE    naive 0.1550 -> model 0.1544   Δ -0.0006  95% CI [-0.0009, -0.0003]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2200 -> model 0.2331   Δ +0.0132  95% CI [-0.0223, +0.0473]  P(better)=0.77  불명확
+--- seed 7  (16,607 test rows) ---
+  RMSE    naive 0.1365 -> model 0.1378   Δ +0.0013  95% CI [+0.0010, +0.0017]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2193 -> model 0.2087   Δ -0.0111  95% CI [-0.0564, +0.0285]  P(better)=0.32  불명확
+--- seed 8  (20,171 test rows) ---
+  RMSE    naive 0.1329 -> model 0.1325   Δ -0.0004  95% CI [-0.0006, -0.0002]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2935 -> model 0.2908   Δ -0.0024  95% CI [-0.0298, +0.0232]  P(better)=0.44  불명확
+--- seed 9  (21,671 test rows) ---
+  RMSE    naive 0.1270 -> model 0.1270   Δ -0.0000  95% CI [-0.0003, +0.0002]  P(better)=0.65  불명확
+  drug_r  naive 0.2667 -> model 0.2669   Δ +0.0002  95% CI [-0.0126, +0.0130]  P(better)=0.52  불명확
+
+==============================================================================
+LDO — 30개 seed 종합 (각 seed는 다른 split + 다른 초기화)
+==============================================================================
+  RMSE     Δ 평균 -0.0009  (seed 간 표준편차 0.0013)  모델 우세 24/30 seed  · 1-표본 t 검정 p=0.001
+  drug_r   Δ 평균 +0.0087  (seed 간 표준편차 0.0185)  모델 우세 19/30 seed  · 1-표본 t 검정 p=0.016
+
+  seed 내 bootstrap에서 유의: RMSE 20/30 · drug_r 3/30
+
+  판정: 유의 — 모델이 floor 를 넘었다고 주장할 수 있다.
+  (근거: 우세 24/30 · t p=0.001 · 부호검정 p=0.001 · seed 내 유의 20/30)
+
+# end   : 2026-12-03T17:52:34+09:00
+# rc    : 0  (149s)

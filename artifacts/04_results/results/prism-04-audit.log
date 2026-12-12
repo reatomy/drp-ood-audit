@@ -1,0 +1,105 @@
+# job   : prism-04-audit
+# script: 10_audit.py
+# args  : GDSC2
+# host  : analysis-server
+# start : 2026-11-26T15:46:08+09:00
+
+설정 감사 — dataset=GDSC2  root=$DRP_ROOT
+
+==============================================================================
+1. 모델이 가리키는 유전자 목록
+==============================================================================
+  [OK]   landmark_genes_reduced (270개) <- DIPK, DrugGNN, EnsembleMF, Morgoth, PharmaFormer, SimpleNeuralNetwork, baselines
+  [OK]   하이퍼파라미터 교체 기록 있음 - 교체 시각: 2026-11-23T15:49:00.404781+09:00
+  [info] meta/gene_lists/landmark_genes.csv 는 13개(toy)다. 배포본이 그렇고 매 로드마다 복원되므로 정상이다 — 모델이 이걸 가리키지 않는 한 문제가 아니다.
+
+==============================================================================
+참고: 각 measure 컬럼의 표준편차
+==============================================================================
+  LN_IC50                      sd=  2.6935
+  LN_IC50_curvecurator         sd=  2.5487
+  pEC50_curvecurator           sd=  1.0416
+  AUC_curvecurator             sd=  0.1528
+  AUC                          sd=  0.1392
+  IC50                         sd=  0.0065
+  EC50_curvecurator            sd=  0.0026
+  IC50_curvecurator            sd=  0.0002
+
+==============================================================================
+2. 베이스라인 실행 — 실제로 무엇을 예측했나 (GDSC2)
+==============================================================================
+  base_20261124_0526/LCO       response sd= 0.1527 -> AUC_curvecurator  gene_list=landmark_genes_reduced (MultiViewLightGBM) <- 최신
+  base_20261123_2240/LPO       response sd= 0.1532 -> AUC_curvecurator  gene_list=landmark_genes_reduced (MultiViewLightGBM) <- 최신
+  base_20261123_1555/LDO       response sd= 0.1411 -> AUC  gene_list=landmark_genes_reduced (MultiViewLightGBM) <- 최신
+  base_20261119_0244/LCO       response sd= 0.1527 -> AUC_curvecurator  gene_list=landmark_genes (MultiViewLightGBM)
+  base_20261118_2035/LPO       response sd= 0.1532 -> AUC_curvecurator  gene_list=landmark_genes (MultiViewLightGBM)
+  base_20261118_1430/LDO       response sd= 0.1411 -> AUC  gene_list=landmark_genes (MultiViewLightGBM)
+  base_20261116_1545/LDO       response sd= 0.1411 -> AUC  gene_list=landmark_genes (MultiViewLightGBM)
+  base_20261112_0145/LCO       response sd= 2.5618 -> LN_IC50_curvecurator  gene_list=landmark_genes (MultiViewLightGBM)
+  base_20261111_2155/LPO       response sd= 2.5425 -> LN_IC50_curvecurator  gene_list=landmark_genes (MultiViewLightGBM)
+  base_20261111_1805/LDO       response sd= 2.7788 -> LN_IC50  gene_list=landmark_genes (MultiViewLightGBM)
+  base_20261111_1400/LCO       response sd= 2.5618 -> LN_IC50_curvecurator  gene_list=landmark_genes (MultiViewLightGBM)
+
+==============================================================================
+3. Step C 입력
+==============================================================================
+  GDSC2              label=AUC_curvecurator  drug=chemberta  genes=landmark_genes_reduced  dims=270x768  pairs=229,229
+  [WARN] GDSC2: SMILES 누락 41/287 — scaffold 분할에서 한 그룹으로 묶인다
+  GDSC2_PRISM        label=AUC  drug=morgan2048  genes=landmark_genes_reduced  dims=270x2048  pairs=554,588
+  GDSC2_morgan       label=AUC_curvecurator  drug=morgan  genes=landmark_genes_reduced  dims=270x2048  pairs=229,229
+  [WARN] GDSC2_morgan: SMILES 누락 41/287 — scaffold 분할에서 한 그룹으로 묶인다
+  TOYv1              label=AUC_curvecurator  drug=chemberta  genes=landmark_genes  dims=13x768  pairs=2,614
+  [WARN] TOYv1: SMILES 누락 1/36 — scaffold 분할에서 한 그룹으로 묶인다
+  [WARN] TOYv1: cell_dim=13 — toy 유전자 목록으로 만들어졌다 (감사 대상 아님, 과거 기록)
+
+==============================================================================
+4. 베이스라인과 Step C가 같은 축을 쓰는가
+==============================================================================
+  [OK]   LCO: 베이스라인 AUC_curvecurator == Step C AUC_curvecurator
+  [OK]   LDO: 베이스라인 AUC == Step C AUC_curvecurator
+  [OK]   LPO: 베이스라인 AUC_curvecurator == Step C AUC_curvecurator
+
+==============================================================================
+5. rc=0 으로 끝났지만 내부에서 실패한 작업
+==============================================================================
+  [info] gdsc2-03-baseline-ldo-fixed.log: rc=124
+  [info] gdsc2-09-audit.log: rc=1
+  [WARN] gdsc2-10-base-ldo.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+  [WARN] gdsc2-11-base-lpo.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+  [WARN] gdsc2-12-base-lco.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+  [info] gdsc2-14-audit.log: rc=1
+  [WARN] gdsc2-16-audit.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+  [WARN] gdsc2-20-audit.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+  [WARN] gdsc2-lco.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+  [WARN] gdsc2-ldo.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+  [WARN] gdsc2-lpo.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+  [OK]   11개 로그는 rc=0 이고 내부 오류 흔적도 없다
+
+==============================================================================
+6. 베이스라인 실행이 끝까지 갔는가
+==============================================================================
+  [OK]   LCO: 모델 8개 모두 7/7 fold
+  [OK]   LDO: 모델 8개 모두 7/7 fold
+  [OK]   LPO: 모델 8개 모두 7/7 fold
+
+==============================================================================
+요약
+==============================================================================
+  FAIL 0건 · WARN 12건
+    WARN: GDSC2: SMILES 누락 41/287 — scaffold 분할에서 한 그룹으로 묶인다
+    WARN: GDSC2_morgan: SMILES 누락 41/287 — scaffold 분할에서 한 그룹으로 묶인다
+    WARN: TOYv1: SMILES 누락 1/36 — scaffold 분할에서 한 그룹으로 묶인다
+    WARN: TOYv1: cell_dim=13 — toy 유전자 목록으로 만들어졌다 (감사 대상 아님, 과거 기록)
+    WARN: gdsc2-10-base-ldo.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+    WARN: gdsc2-11-base-lpo.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+    WARN: gdsc2-12-base-lco.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+    WARN: gdsc2-16-audit.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+    WARN: gdsc2-20-audit.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+    WARN: gdsc2-lco.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+    WARN: gdsc2-ldo.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+    WARN: gdsc2-lpo.log: rc=0 이지만 내부에 ['No such option'] 가 있다 — 보조 단계가 조용히 실패했다
+
+  설정에서 발견된 치명적 문제 없음. (이 감사는 설정을 보는 것이지 결과가 맞다고 보증하지 않는다.)
+
+# end   : 2026-11-26T15:46:08+09:00
+# rc    : 0  (0s)

@@ -1,0 +1,25 @@
+# job   : xs-01-ctrpv2-lpo
+# script: 15_crossstudy.sh
+# args  : CTRPv2 LPO AUC GDSC2 GDSC1 CCLE
+# host  : analysis-server
+# start : 2026-11-27T14:15:05+09:00
+
+preflight: AUC_curvecurator 컬럼이 CTRPv2 + GDSC2 GDSC1 CCLE 전부에 존재
+train    : CTRPv2
+test     : GDSC2 GDSC1 CCLE
+mode     : LPO
+measure  : AUC_curvecurator  (--no_refitting, 양쪽 동일 축)
+run id   : xs_20261127_1415
+output   : $DRP_ROOT/results/xs_20261127_1415
+log      : $DRP_ROOT/logs/xs_20261127_1415_CTRPv2_LPO.log
+  pass 1 : NaiveMeanEffectsPredictor NaiveDrugMeanPredictor NaiveCellLineMeanPredictor NaiveTissueDrugMeanPredictor
+  pass 2 : RandomForest GradientBoosting MultiViewXGBoost MultiViewLightGBM
+
+  -- pass: naive (floor)  [14:15:05]
+$DRP_ROOT/condaenv-eval/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+$DRP_ROOT/condaenv-eval/lib/python3.12/site-packages/drevalpy/datasets/loader.py:80: DtypeWarning: Columns (25) have mixed types. Specify dtype option on import or set low_memory=False.
+  response_data = pd.read_csv(path, dtype={"pubchem_id": str, "cell_line_name": str})
+
+# end   : 2026-11-27T14:19:44+09:00
+# rc    : 143  (279s)

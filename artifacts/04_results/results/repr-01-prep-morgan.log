@@ -1,0 +1,43 @@
+# job   : repr-01-prep-morgan
+# script: 06_prepare_stepc_data.py
+# args  : GDSC2 --drug-features morgan --out-name GDSC2_nz_morgan
+# host  : analysis-server
+# start : 2026-12-03T17:10:05+09:00
+
+reading $DRP_ROOT/data/drevalpy/GDSC2/GDSC2.csv
+  responses: 234,436 rows -> 234,436 unique (cell, drug) pairs
+  gene list landmark_genes_reduced: 270/270 present
+  cell features: 1010 cell lines x 270 features
+  pairs kept after matching cell features: 229,229 / 234,436
+  drug features (morgan): 287 drugs x 2048
+  SMILES present for 246/287 drugs (scaffold LDO partial)
+  [drop] 특징이 0벡터인 약물 41개 제거 -> 약물 246개, 쌍 199,053/229,229
+
+wrote $DRP_ROOT/data/processed/GDSC2_nz_morgan/
+{
+  "dataset": "GDSC2",
+  "out_name": "GDSC2_nz_morgan",
+  "label": "AUC_curvecurator",
+  "drug_features": "morgan",
+  "gene_list": "landmark_genes_reduced",
+  "add_omics": [],
+  "standardized": true,
+  "n_pairs": 199053,
+  "n_cells": 1010,
+  "n_drugs": 246,
+  "cell_dim": 270,
+  "drug_dim": 2048,
+  "smiles_coverage": "246/246",
+  "featureless_drugs": 41,
+  "featureless_dropped": true
+}
+
+다음 단계:
+  python $DRP_ROOT/scripts/03_train_meanfx.py \
+    --pairs $DRP_ROOT/data/processed/GDSC2_nz_morgan/pairs.parquet \
+    --cell-feat $DRP_ROOT/data/processed/GDSC2_nz_morgan/cell_feat.npz \
+    --drug-feat $DRP_ROOT/data/processed/GDSC2_nz_morgan/drug_feat.npz \
+    --test-mode LDO --scaffold-ldo --seed 0
+
+# end   : 2026-12-03T17:10:08+09:00
+# rc    : 0  (3s)

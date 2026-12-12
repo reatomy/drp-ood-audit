@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 *.pt
 *.npz
-results/
-data/
+# pipeline output dirs at the repo root (when DRP_ROOT points here); anchored so
+# they do not also hide the shipped artifacts/*/results/ inputs
+/results/
+/data/
 .DS_Store

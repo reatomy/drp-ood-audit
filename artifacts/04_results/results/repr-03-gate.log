@@ -1,0 +1,34 @@
+# job   : repr-03-gate
+# script: 21_gate.py
+# args  : --stepc-dir results/stepc_GDSC2_nz_morgan_LDO_scaffold --train-data data/processed/GDSC2_nz_morgan --mode LDO --publish
+# host  : analysis-server
+# start : 2026-12-03T17:23:31+09:00
+
+입력     : GDSC2_nz_morgan · 약물 246 · 라벨 sd 0.1529
+seed     : 30개 · split LDO scaffold=True
+
+==============================================================================
+조건부 f_theta — GDSC2_nz_morgan / LDO / 30 seed
+==============================================================================
+  tau 는 보정 절반(약물 단위 분할)에서 선택 · 평가는 반대 절반
+  선택된 분위 중앙값 0.90 · f_theta 를 켠 비율 20.9%
+
+                   RMSE     floor 대비
+  floor          0.1389      +0.0000
+  ungated        0.1389      -0.0000
+  gated          0.1380      -0.0009
+
+  게이트 − 무조건: -0.0009  (게이트가 낫다)
+  seed 별 게이트 우세: 24/30
+
+  무조건 − floor (같은 평가 행): -0.0000  — 게이트 이득이 행 부분집합 효과인지 가리는 대조군
+
+  유의성은 08_paired_bootstrap.py 가 판정한다 (약물 cluster bootstrap):
+    08_paired_bootstrap.py $DRP_ROOT/results/gate_GDSC2_nz_morgan_LDO_gate_vs_floor --mode LDO
+    08_paired_bootstrap.py $DRP_ROOT/results/gate_GDSC2_nz_morgan_LDO_gate_vs_ungated --mode LDO
+    08_paired_bootstrap.py $DRP_ROOT/results/gate_GDSC2_nz_morgan_LDO_ungated_vs_floor --mode LDO
+
+published: $DRP_ROOT/control-jobd/results/gate_GDSC2_nz_morgan_LDO.md
+
+# end   : 2026-12-03T17:23:39+09:00
+# rc    : 0  (8s)

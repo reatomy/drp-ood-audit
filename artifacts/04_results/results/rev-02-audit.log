@@ -1,0 +1,53 @@
+# job   : rev-02-audit
+# script: 19_protocol_check.py
+# args  : --train-data data/processed/GDSC1_nz
+# host  : analysis-server
+# start : 2026-12-03T17:25:13+09:00
+
+==============================================================================
+프로토콜 규칙 19개 · 강제됨 18개 · 강제 안 됨 1개 (허용 1)
+==============================================================================
+ ○ axis-label           두 파이프라인이 같은 라벨 컬럼을 쓴다
+                        ↳ 10_audit.py check 2 · 19:axis_mismatch
+ ○ axis-xs-measure      cross-study 는 학습·테스트가 같은 컬럼으로 채점된다 (drevalpy 는 _curvecurator 를 학습셋에만 붙인다)
+                        ↳ 15_crossstudy.sh preflight
+ ○ gene-list            모델이 읽는 유전자 목록 이름이 270개 목록을 가리킨다
+                        ↳ 10_audit.py check 1 · 11_fix_hparams_genelist.py --check
+ ○ expr-scale           cross-study 쌍의 발현 스케일이 같다 (TPM vs log2)
+                        ↳ 16_crossstudy_report.py scale_mismatch · 17 가드 · 19:scale_mismatch
+ ○ no-zero-features     결측 피처를 0 벡터로 채우지 않는다
+                        ↳ 06_prepare_stepc_data.py 기본 드롭 · 19:zero_vector_rows
+ ○ xs-overlap           cross-study 채점에서 학습 쌍을 제거한다
+                        ↳ 17_stepc_crossstudy.py (기본 제거) · 19:overlap_remaining
+ ○ split-report         LPO 단독 보고 금지, 3종 전부
+                        ↳ 02_baselines.sh 기본 3 split
+ ○ naive-floor          naive mean-effects floor 없이 주장하지 않는다
+                        ↳ 02_baselines.sh / 15_crossstudy.sh 2-pass naive 우선
+ ○ decomposed-corr      pooled 상관 금지, per-drug / per-cell 분해
+                        ↳ 04·16·17 이 공통 fold_metrics 를 쓴다
+ ○ boot-unit            재표본 단위를 지표에 맞춘다 (per-drug r → 약물 cluster)
+                        ↳ 08_paired_bootstrap.py boot_clusters
+ ○ seed-spread          seed 하나의 좁은 구간으로 우위를 주장하지 않는다
+                        ↳ 08_paired_bootstrap.py 3단계 판정
+ ○ sig-loss             유의한 열세를 '차이 없음'으로 보고하지 않는다
+                        ↳ 08_paired_bootstrap.py '유의하게 열세' 분기
+ ○ rc-not-proof         rc=0 을 실험이 올바르다는 근거로 쓰지 않는다
+                        ↳ 10_audit.py 전체 (저장 산출물에서 역추적)
+ ○ tool-managed-files   도구가 관리하는 파일은 사용 시점의 상태를 본다
+                        ↳ 10_audit.py check 1 (데이터 파일이 아니라 이름을 본다)
+ ○ naive-identities     naive 근사 항등식 2개가 성립한다
+                        ↳ 19:naive_identity_violations
+ ○ conformal-unit       보정/평가 분할이 그룹 단위로 분리된다
+                        ↳ 18_conformal.py group_split · 19:groups_disjoint
+ ○ watch-state          완료 감시는 사건(커밋 메시지)이 아니라 상태(발행된 결과 파일)를 본다
+                        ↳ watch_state.sh (유일한 watcher)
+ ○ identity-approx      naive 항등식은 근사다 — 균형 설계에서만 정확히 성립한다
+                        ↳ 19:naive_identity_violations (tol 2e-3, 근거는 docstring)
+ ● xs-reimpl            drevalpy 를 재구현한 경로는 drevalpy 와 행 집합이 일치해야 한다
+                        ↳ 강제되는 검사 없음 · 비용: 17 겹침 결함의 구조적 원인 — 미해결
+
+
+PASS — 위반 없음
+
+# end   : 2026-12-03T17:25:13+09:00
+# rc    : 0  (0s)

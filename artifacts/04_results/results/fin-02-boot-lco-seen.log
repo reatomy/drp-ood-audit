@@ -1,0 +1,52 @@
+# job   : fin-02-boot-lco-seen
+# script: 08_paired_bootstrap.py
+# args  : $DRP_ROOT/results/xsboot_GDSC2_nz_LCO_GDSC1_seen --mode LCO
+# host  : analysis-server
+# start : 2026-12-03T18:05:32+09:00
+
+10 seed(s) for LCO: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+
+--- seed 0  (33,830 test rows) ---
+  RMSE    naive 0.1748 -> model 0.1743   Δ -0.0005  95% CI [-0.0009, -0.0001]  P(better)=0.99  유의하게 우세
+  drug_r  naive 0.0743 -> model 0.1207   Δ +0.0466  95% CI [+0.0156, +0.0782]  P(better)=1.00  유의하게 우세
+--- seed 1  (34,344 test rows) ---
+  RMSE    naive 0.1726 -> model 0.1708   Δ -0.0018  95% CI [-0.0026, -0.0010]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.0850 -> model 0.1394   Δ +0.0550  95% CI [+0.0172, +0.0938]  P(better)=1.00  유의하게 우세
+--- seed 2  (34,364 test rows) ---
+  RMSE    naive 0.1731 -> model 0.1728   Δ -0.0003  95% CI [-0.0012, +0.0005]  P(better)=0.76  불명확
+  drug_r  naive 0.0680 -> model 0.1480   Δ +0.0802  95% CI [+0.0428, +0.1169]  P(better)=1.00  유의하게 우세
+--- seed 3  (33,908 test rows) ---
+  RMSE    naive 0.1718 -> model 0.1708   Δ -0.0010  95% CI [-0.0018, -0.0002]  P(better)=0.99  유의하게 우세
+  drug_r  naive 0.0751 -> model 0.1588   Δ +0.0837  95% CI [+0.0424, +0.1258]  P(better)=1.00  유의하게 우세
+--- seed 4  (34,336 test rows) ---
+  RMSE    naive 0.1719 -> model 0.1708   Δ -0.0011  95% CI [-0.0019, -0.0003]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.0678 -> model 0.1587   Δ +0.0910  95% CI [+0.0544, +0.1291]  P(better)=1.00  유의하게 우세
+--- seed 5  (33,948 test rows) ---
+  RMSE    naive 0.1711 -> model 0.1701   Δ -0.0010  95% CI [-0.0015, -0.0004]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.0570 -> model 0.0868   Δ +0.0299  95% CI [-0.0114, +0.0710]  P(better)=0.92  불명확
+--- seed 6  (34,382 test rows) ---
+  RMSE    naive 0.1748 -> model 0.1724   Δ -0.0024  95% CI [-0.0031, -0.0016]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.0794 -> model 0.1441   Δ +0.0642  95% CI [+0.0240, +0.1043]  P(better)=1.00  유의하게 우세
+--- seed 7  (34,084 test rows) ---
+  RMSE    naive 0.1741 -> model 0.1725   Δ -0.0016  95% CI [-0.0024, -0.0008]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.0696 -> model 0.1402   Δ +0.0707  95% CI [+0.0343, +0.1065]  P(better)=1.00  유의하게 우세
+--- seed 8  (34,131 test rows) ---
+  RMSE    naive 0.1724 -> model 0.1702   Δ -0.0022  95% CI [-0.0030, -0.0014]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.0731 -> model 0.1175   Δ +0.0441  95% CI [+0.0007, +0.0863]  P(better)=0.98  유의하게 우세
+--- seed 9  (34,400 test rows) ---
+  RMSE    naive 0.1720 -> model 0.1705   Δ -0.0015  95% CI [-0.0021, -0.0008]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.0701 -> model 0.1577   Δ +0.0870  95% CI [+0.0494, +0.1233]  P(better)=1.00  유의하게 우세
+
+==============================================================================
+LCO — 10개 seed 종합 (각 seed는 다른 split + 다른 초기화)
+==============================================================================
+  RMSE     Δ 평균 -0.0013  (seed 간 표준편차 0.0007)  모델 우세 10/10 seed  · 1-표본 t 검정 p=0.000
+  drug_r   Δ 평균 +0.0653  (seed 간 표준편차 0.0209)  모델 우세 10/10 seed  · 1-표본 t 검정 p=0.000
+
+  seed 내 bootstrap에서 유의: RMSE 9/10 · drug_r 9/10
+
+  판정: 유의 — 모델이 floor 를 넘었다고 주장할 수 있다.
+  (근거: 우세 10/10 · t p=0.000 · 부호검정 p=0.002 · seed 내 유의 9/10)
+
+# end   : 2026-12-03T18:08:44+09:00
+# rc    : 0  (192s)

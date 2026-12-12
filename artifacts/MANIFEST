@@ -1,0 +1,156 @@
+# artifacts/ MANIFEST
+#
+# Raw text outputs, summaries and reports the paper's tables and figures
+# are read from, copied from the analysis-server mirror in this DRP
+# workspace. Each artifacts/ path mirrors the file's source path, so
+# scripts/29_exact_pvalues.py finds every input with its default --root
+# (this directory).
+#
+# ANONYMIZATION. The copies here are anonymized for public release; the
+# 06_server/ and 04_results/ originals are untouched. Substitutions applied
+# to the text, in this order (numbers and table contents unchanged):
+#   1. <server home>/drp  ->  $DRP_ROOT
+#   2. <server home>      ->  $HOME
+#   3. <server hostname>  ->  analysis-server
+#   4. <server username> (standalone word)  ->  user
+# orig_sha256 is the pre-anonymization content (identical to the source
+# file); sha256 is the anonymized content shipped here. They are equal for
+# files that contained none of the tokens above.
+#
+# NOT included: per-seed prediction CSVs, model dumps and superseded runs
+# under 06_server/results/ (~5.9 GB) — not needed to read any paper number.
+#
+# Columns: path(in artifacts/)  bytes  sha256(anon)  orig_sha256  source  uses
+
+04_results/results/agr-01-pairs-rev.log  3411  dc77187e787f29b6cd9c35c6f8688d6187feafa64641f2b08445f250c5767fca  020140d17d4db09154bb35ced77a570f161d535cdd50b862bc0716cb388891eb  04_results/results/agr-01-pairs-rev.log  T6/S6
+04_results/results/agr-02-agreement-rev.log  439  7abeb5f4f22f014213a4ca17e61fc342fe8c33296e976b8f966953e945d3e4a3  b01da301dac611f2be66a3e9163e60b80f6f5f235c9e78e750685ce71114237a  04_results/results/agr-02-agreement-rev.log  T6/S6
+04_results/results/baseline_GDSC2.csv  6175  4260415a9e220b08cee37fe7095023c24d9ae101f36ea08a1f9f6a072c5823f9  4260415a9e220b08cee37fe7095023c24d9ae101f36ea08a1f9f6a072c5823f9  04_results/results/baseline_GDSC2.csv  T1
+04_results/results/baseline_GDSC2.md  4956  ae1efda9b36d43b615bca1989ee8a2d7b378e9e1f17db565dbd6debc3d251f74  59828ba95564f99c5fa21bb49a545024cba82fbb8d98b9deaea49e4f7b6da9aa  04_results/results/baseline_GDSC2.md  T1
+04_results/results/baseline_TOYv1.csv  8571  04df858d40d5025ccc42c9ddb7fd066b5b0a00f8c16f5692b594fd1247297d6a  04df858d40d5025ccc42c9ddb7fd066b5b0a00f8c16f5692b594fd1247297d6a  04_results/results/baseline_TOYv1.csv  T1
+04_results/results/baseline_TOYv1.md  5850  65246bb9c9e4665b950cd38d35c9fb8832aa84fea8c9179cb2f7c4444b5abd05  d37a6cf9a7f4116008edb57f1f7576cc7a210c45faa88af2034be61dab37bc72  04_results/results/baseline_TOYv1.md  T1
+04_results/results/boot-01-ldo-vslocal.log  11060  fb375dae57953452543e63fff46972dc831764ea7e76e38781cf1b99e66c1e02  502a8c1073814f2e73a9cdbd31a045b690cf92d5c08aee854eff92261a25cf06  04_results/results/boot-01-ldo-vslocal.log  T5/S8
+04_results/results/breadth-01-stepc-b500.log  60531  cb6980d0acd420d6e555ea819872a0cb25de5926fa9e2b1a1d3cfb8c866e34fc  fe68222f5a209436c259e5d1cef6074b50e3b89524d1db8bc698f7091e655f6f  04_results/results/breadth-01-stepc-b500.log  S9
+04_results/results/breadth-02-stepc-b247.log  60506  b9f50a0a0bf87abe00ab803a1de5170e30b86d0e0315d5628e1c76bbea627426  36e88381882dc46c7650e5bbc1e01217398279a687ecb8783d153103060b542a  04_results/results/breadth-02-stepc-b247.log  S9
+04_results/results/breadth-03-gate-b500.log  2177  1a02d120f654b0b5bc34d914fa9141a659c0734daedcc3286309b83bb1370942  9f7b71be12eeeb55ff7db4a2b1d643d12bea34fc01e2907d706028e18fa84d9e  04_results/results/breadth-03-gate-b500.log  S9
+04_results/results/breadth-04-gate-b247.log  2428  e5bb420304fda7f2e59520057e70ded997ebe887d1d7394425f6b8f51afb5568  eecfbcbb7b43083117dee4e0ccc66e3590ec42ad5ac668617b473ac28b940b05  04_results/results/breadth-04-gate-b247.log  S9
+04_results/results/conformal_GDSC2_PRISM_LDO.md  3640  a2a272898f845ab5da7d3b7bfd53758d820526e77011d9fb0d55c4157148f104  a2a272898f845ab5da7d3b7bfd53758d820526e77011d9fb0d55c4157148f104  04_results/results/conformal_GDSC2_PRISM_LDO.md  S10
+04_results/results/conformal_GDSC2_nz_LDO.md  3820  bf31b24259e7f59ab1ef16b2beea48ff9b97ec220b57abe6302573685b16156c  bf31b24259e7f59ab1ef16b2beea48ff9b97ec220b57abe6302573685b16156c  04_results/results/conformal_GDSC2_nz_LDO.md  S10
+04_results/results/crossstudy_CTRPv2_LPO.md  5331  46b292926053aae5a0144d638293a98c501cd7ee33d2beeb28660c49eb8ad4c3  46b292926053aae5a0144d638293a98c501cd7ee33d2beeb28660c49eb8ad4c3  04_results/results/crossstudy_CTRPv2_LPO.md  T3/S3
+04_results/results/crossstudy_GDSC1_LPO.md  3013  bea38033f11fc218c2e76c794f1ff1b189344865bf2036744731cdf64d5064f9  bea38033f11fc218c2e76c794f1ff1b189344865bf2036744731cdf64d5064f9  04_results/results/crossstudy_GDSC1_LPO.md  T3/S3
+04_results/results/crossstudy_GDSC2_LPO.md  3007  3eda8c90b3b912715d64539d92e50a2dafb0a334ff10b76a6b89a9bdfb065b0a  3eda8c90b3b912715d64539d92e50a2dafb0a334ff10b76a6b89a9bdfb065b0a  04_results/results/crossstudy_GDSC2_LPO.md  T3/S3
+04_results/results/crossstudy_stepc_CTRPv2_LPO.md  1952  a8bcf4b25d3d603b5eddc7d366e0afc936fb99b023dad805d363a87b8fe8587d  a8bcf4b25d3d603b5eddc7d366e0afc936fb99b023dad805d363a87b8fe8587d  04_results/results/crossstudy_stepc_CTRPv2_LPO.md  T3/S3
+04_results/results/crossstudy_stepc_GDSC1_nz_LPO.md  1971  f4d115865b389d78e4ca26667567dba75e839dc1b28e3b41c03c1012a3947178  f4d115865b389d78e4ca26667567dba75e839dc1b28e3b41c03c1012a3947178  04_results/results/crossstudy_stepc_GDSC1_nz_LPO.md  T3/S3
+04_results/results/crossstudy_stepc_GDSC2_LPO.md  1965  e5d4a435798ab2767aacbdcf1fac8416077d5e976153497d0a2af1870ba80a95  e5d4a435798ab2767aacbdcf1fac8416077d5e976153497d0a2af1870ba80a95  04_results/results/crossstudy_stepc_GDSC2_LPO.md  T3/S3
+04_results/results/crossstudy_stepc_GDSC2_nz_LCO.md  1975  a872341d75a98dd536bcf1cb99f985bfd7466f706a27ebe7aa5fa893900f8aee  a872341d75a98dd536bcf1cb99f985bfd7466f706a27ebe7aa5fa893900f8aee  04_results/results/crossstudy_stepc_GDSC2_nz_LCO.md  T3/S3
+04_results/results/crossstudy_stepc_GDSC2_nz_LDO.md  1975  02c9519fa7db569c396f835d95a6d6a086702aa43152f1328eb02995a39b53f3  02c9519fa7db569c396f835d95a6d6a086702aa43152f1328eb02995a39b53f3  04_results/results/crossstudy_stepc_GDSC2_nz_LDO.md  T3/S3
+04_results/results/crossstudy_stepc_GDSC2_nz_LPO.md  1971  e770f07918f3345dd81b42ea8ad11ed3c97ae6a874efba242a4c7d86e54c4cfb  e770f07918f3345dd81b42ea8ad11ed3c97ae6a874efba242a4c7d86e54c4cfb  04_results/results/crossstudy_stepc_GDSC2_nz_LPO.md  T3/S3
+04_results/results/fin-01-xs-lco.log  3070  821db8ada8f6e2ac464921efefaa46b567d44ed4cca5b95f0173eba8a7f5e966  a44e3678c9872dfb4033fe0b263f439549d525b093b972710dc8d5b362e71a00  04_results/results/fin-01-xs-lco.log  T3/S3
+04_results/results/fin-02-boot-lco-seen.log  3643  e00e0cb547adcc7d232de5525cad592218f3131834b8e05b4e068ee7bc805907  e2b2b1cc64686a71a5670ded978e3733cb3c77d54562b711368cb630c714db19  04_results/results/fin-02-boot-lco-seen.log  T3/S3
+04_results/results/fin-03-boot-lco-unseen.log  3732  064d975e1dc3bd0ef9e2f9c0a1f7b556920be688cfacb2e47b15763ba7f3ed0f  d07ce8cc4d070a6b0d63750bcf8ac31357a59c7827a01b2865f9f4d0aef99b7d  04_results/results/fin-03-boot-lco-unseen.log  T3/S3
+04_results/results/fin-04-xs-ldo.log  3186  b4300bcc2faa1ae83979ef4f0dc261a528efc5bf80f2c37dc2a1156c1070b2c1  d3698dc6c00afa9866f15edd1f20206f1d11409aa7bd315587f26e9c7d5f014b  04_results/results/fin-04-xs-ldo.log  T3/S3
+04_results/results/fin-05-boot-ldo-seen.log  8890  22bb75bfbed5b36f02eec1cf174be46e70c4f005274c118265b5382589911c2a  029e681a4cea870c73cee8a65c884f1dde9bc7a62f9ab1558315792019197fb7  04_results/results/fin-05-boot-ldo-seen.log  T3/S3
+04_results/results/fin-06-boot-ldo-unseen.log  8963  f19b74e74991480e628e7521aa7c65186385a48bd36e83dec6559706135f27b4  4b8d60eada9334491a960d984de5b32e413559734436d6ff05c4efde831a08bc  04_results/results/fin-06-boot-ldo-unseen.log  T3/S3
+04_results/results/fin-07-trees-reverse.log  636091  ad42a18cb84d4d5a132721386c94600eaa52d484a5bb99149fbbc29b9b99ce54  81a6c803bfc0231c9111519e9db160bc82834ef87e8a6721a844af4bacb60ba0  04_results/results/fin-07-trees-reverse.log  S4
+04_results/results/fin-08-trees-report.log  3057  ab3e5d197489eff6ad255b3f5b5edbe3228f694ea6e9126c8fa64dffe66fed46  54d4d0092fcfbd9611159794826ba2fffac88418897b83d73cb1da3ad135007e  04_results/results/fin-08-trees-report.log  S4
+04_results/results/gate-01-nz-30seed.log  44496  a16ec3f342a79910642ea35eed1b65eeaac286437bdd9e1b64ff70da76791262  caca29f9397b10ddefa26cee8bfd4f6a019d63a6d48cc9d870b8465125b72d6f  04_results/results/gate-01-nz-30seed.log  S9
+04_results/results/gate-02-nz-gate.log  1530  252f70773c068d2d7d4d220213e147ff599884e73fa65ab55dd42c6111548f2c  616889f32474d40fd2ca0095a5f65f3b0672338300a31e26e731b3c95ebb2d1f  04_results/results/gate-02-nz-gate.log  S9
+04_results/results/gate-03-nz-boot-ungated.log  8845  b3939a34bb64162abd8db13655a07eebd47a8bfff9fc3a10622328d7f3cfb789  91f092ebfc8bcfa7eb6aee9f2f3992eb4ff0e0d43ae1bec50603e295bda9d426  04_results/results/gate-03-nz-boot-ungated.log  S9
+04_results/results/gate-04-nz-boot-floor.log  8791  a7936cd220fef1ee9a2a09d68e89a169321e565bc1dbb9e9a837bbf1aec5058d  610e9210b25f0a0de9afd4ea82149359c8f4cbf5e84ce094963924de502408e3  04_results/results/gate-04-nz-boot-floor.log  S9
+04_results/results/gate-05-prism-lpo.log  59465  e0b03ad7641addafd63da1e69746403b1bc297a1d2e519740d859786c6492c9d  dcf739f6d1b4407f2d4aff77ef468c94fd09107b77dd2b11854b3733bbb4fe66  04_results/results/gate-05-prism-lpo.log  S9
+04_results/results/gate-06-prism-lpo-gate.log  1557  349e8d50a1e7bf9ed1fe1026921e7b5ced435e90f081961df6cd4b3b5dd6f063  d703e7230ade15db6ee322508ea44a7389c073e62d6d1afafcee0176170fbdd9  04_results/results/gate-06-prism-lpo-gate.log  S9
+04_results/results/gate-07-prism-boot-ungated.log  9202  933f6540e5b460c0f1855b8d777547dd23a96921036df0fad307fa5c246c77f8  604134f938c469bf2950e28a916612b9c2f454660c5639aca7bb68c15586a325  04_results/results/gate-07-prism-boot-ungated.log  S9
+04_results/results/gate-08-prism-boot-floor.log  9115  8432010b67f42cce356813e46c86091e03169ff66857b0d55b2f478a7b963169  a1678ecacc941cf53d17c993fced3c06399766b2bde963cc8c2e35dd7446b314  04_results/results/gate-08-prism-boot-floor.log  S9
+04_results/results/gate_GDSC2_PRISM_LDO.md  1306  6c1e7d29d6392fa35c5d0651f0f5871b7dbb8a7608d518af3c55358c1fea2056  8ee25e6ec3f19061f8e5df9aaf2811ecb67af24aae9392fa272bdf81499cb17e  04_results/results/gate_GDSC2_PRISM_LDO.md  S9
+04_results/results/gate_GDSC2_PRISM_LPO.md  1308  6dba28b4ad655e7a7bb7fa0639c9d49559e3967b3584b56a20b64627e85f8268  942742085e632f4c49771ad320262b32bcf58f7ac25529f7ebcfb5583f8c5830  04_results/results/gate_GDSC2_PRISM_LPO.md  S9
+04_results/results/gate_GDSC2_nz_LDO.md  1291  c23774c1e597ba215779b0409090bd36e5a8d24914b2ce499baedbcf7eaff9cf  ee35057293ae1d1ff2ad2bd47af9644a80035ba2f98ead1ab00f12624c91fff9  04_results/results/gate_GDSC2_nz_LDO.md  S9
+04_results/results/gate_GDSC2_nz_morgan_LDO.md  1326  677550a86b3f77caed27df47c573dd7b563d0319b0ec0025484d384f456b3f52  7d7c99b2c28b60785318ebe59fbc7e176e18467eee3648ec64bd87358098f615  04_results/results/gate_GDSC2_nz_morgan_LDO.md  S9
+04_results/results/gate_bootstrap_GDSC2_PRISM_LDO.md  1799  805fd38d8cb341808c71ab86090884cf8cdb23170f9f8e2fab2a3e715241dbc9  9efaf85dd57312656a3b8f50fee32bbab9c7870b4341e8805d9b5f79a5a40889  04_results/results/gate_bootstrap_GDSC2_PRISM_LDO.md  S9
+04_results/results/gate_control_GDSC2_PRISM_LDO.md  2272  cd2f7ec72d46323c1814e4f8d20c7855fabb5a038b816022dc670d5f9a45c231  a847323bd3d54b222e7d8ce1083137ac0f9e1a49f44335cc135c945091ceb758  04_results/results/gate_control_GDSC2_PRISM_LDO.md  S9
+04_results/results/gdsc2-01-prep.log  1320  2fcc16c9e69f949ceb9e29343442d65418a6bc27ec48cec1e1adabe2809a8f93  8f617c3fb14d69af381b8eb7dcdcc3dd511f65a61e5309ae7bb00793d34ddd7c  04_results/results/gdsc2-01-prep.log  S5/S7
+04_results/results/gdsc2-02-stepc-ldo.log  20998  87b78ce1b9e53f3cb5a6f35fa544f8c9cdc90d549ffb6c2600aae2f1ed688ded  040514cdf55b0724e2084e306275f95e1d6b48a8f412e5f247a189ca94d776b7  04_results/results/gdsc2-02-stepc-ldo.log  S5/S7
+04_results/results/gdsc2-03-baseline-ldo-fixed.log  548967  688ade73ee5014207089cf0a150b9d1352bc36ae0137067c859dceae62301c7b  54fa66448c2af2b9044fc1450826bde68b56ce739af840bbd578c4bfda100b0f  04_results/results/gdsc2-03-baseline-ldo-fixed.log  S5/S7
+04_results/results/gdsc2-06-stepc-lpo.log  20418  91f8556fbc0c2e82a8405383bfef033a9bf1876ec8a36436d18dac77a41ff98c  88cb9c7ea9f8324d7866af60ba662a07f0143e0e78dffbdbfce1dcc58554faf7  04_results/results/gdsc2-06-stepc-lpo.log  S5/S7
+04_results/results/gdsc2-07-stepc-lco.log  20129  2ffca2f5cd5c79b6bb32e6816308f33cfc6b4798a08cb1b58f4641ef2675ecb0  0bcd214f8dba4795599d7c7afce321c783615b257e3601de81f64529f5f6ce9c  04_results/results/gdsc2-07-stepc-lco.log  S5/S7
+04_results/results/gdsc2-08-report.log  5496  c3cad51c96cce8375d8b6b948188ac3c5104989a7260019edd555506ebe7be6f  ea938c9c163716b87300c734601d8a66c0465096d80af4aba1156fb4bb96233c  04_results/results/gdsc2-08-report.log  S5/S7
+04_results/results/gdsc2-09-audit.log  5135  72bc02d0f02e6dffd61e7cb36fef36c3ad2eb9007edb9ce17447584ab50b613b  3e4fbf69e57f00b7ae1b49b2a69d14261dc80d728f6e875f8320600caec53872  04_results/results/gdsc2-09-audit.log  T6/S6
+04_results/results/gdsc2-10-base-ldo.log  617582  e06ce1d0dff323994fea0b12723322362d330c92b07489dbf2de3406f1f2a45a  e2492476dc90110a738d99c201ed54137a5596097e89e523f9fd9fe8523fe7a7  04_results/results/gdsc2-10-base-ldo.log  S5/S7
+04_results/results/gdsc2-11-base-lpo.log  619192  19c0ce944305c55540a74442b437b6ab2ea95b5659abe286d372764b6e2d69cc  0a9165adfce9cea7337bce743c0f693a5b9b7e2171f9f67f2b1050d070d72477  04_results/results/gdsc2-11-base-lpo.log  S5/S7
+04_results/results/gdsc2-12-base-lco.log  618636  002512f3903baa4460d5b63678a64b21fb1c6418b3145cee256819e93b56f1c0  79946e92371886d4ccf6b373aba88b02ab541cd5da4a4a0e4cf81cb230d86058  04_results/results/gdsc2-12-base-lco.log  S5/S7
+04_results/results/gdsc2-13-report.log  5141  eb67bf300982b84d735de130fc862a944f828b8a35eb66d51b44b52523571878  5b14d20ea533c367b85b4f8b56fd74f5d648a57bce295aa173ffb43ba03f2bc4  04_results/results/gdsc2-13-report.log  S5/S7
+04_results/results/gdsc2-14-audit.log  6385  f9051ee60286ac46d1f2d4422413dcd17351846364fe08e1a0e75e007c48cb04  69cca0e5c7dc0cab5935a8a44cc4f69cd8cd10a50bf318bb04ba533f8d81d4bf  04_results/results/gdsc2-14-audit.log  T6/S6
+04_results/results/gdsc2-15-base-ldo-genes.log  623235  196348b6640cdf48530a7e1d62b7d7fd39f251a27002482a260a8757a70afc16  dcb75c946c1eca72b656cf4f4d11b73f159036d9fb6b6ebd8b3dcc13692c2417  04_results/results/gdsc2-15-base-ldo-genes.log  S5/S7
+04_results/results/gdsc2-16-audit.log  6693  31d2a50adfd0751c54e7946497b86c7902cb1c534acf033d2511d5608c1f2882  e343ab994f401827dd0316e42d4960065a4d68aa03fe49b339902a11dbbd41d5  04_results/results/gdsc2-16-audit.log  T6/S6
+04_results/results/gdsc2-17-base-lpo.log  623986  419f85f961189f71e8e4a5d6c0df4492d66ec75ea0e07adbd1500845c98e0ce8  4f4d3cdce45b2791eab1bc228b5cd3cfb4c9ebd5da9cdb9db65aff4901dd1c29  04_results/results/gdsc2-17-base-lpo.log  S5/S7
+04_results/results/gdsc2-18-base-lco.log  623864  f22b8334ac1a0cf9da742409e0b27a3146f8a7bbd7d4b8c2fd1f8b93e6cf7ccb  1cb251f36ceb0203b2ae12c01c82e298cb9ff79cc9cab0f5c7279a7ce433417d  04_results/results/gdsc2-18-base-lco.log  S5/S7
+04_results/results/gdsc2-19-report.log  5141  590f8b5ba17c16f9ab8ade1ea9fc45bd99faeddfbeb01ad10b79b44f7d067a24  3d651dddb51b075eff61bbcd2b65e087cb9295c235e3f9b496384cfa7edb827b  04_results/results/gdsc2-19-report.log  S5/S7
+04_results/results/gdsc2-20-audit.log  7201  f01dafe1c9e7a9ed76c6517bb0a91256f47a33cc09e485bfa876fafaec6cc08f  406ceae7a96679d028c03ecb643937506df2bfac6d76c15ef5ed100fbc9a66f9  04_results/results/gdsc2-20-audit.log  T6/S6
+04_results/results/gdsc2-lco.log  829532  1fcd55555e2e34e6cfe18bb6cd177b84905f4d35be7caf1a6ec0c97c06d88d63  3d53b8d1c8e5c10b17b732e49747419b13910adc70dd69e78d7226b04408c21f  04_results/results/gdsc2-lco.log  S5/S7
+04_results/results/gdsc2-ldo.log  828476  59741b49af889a11e3c2062317abf14042e9e3839e62872e24f107d92f708eee  36f89d94cbf1739143502606e5ea708bdb2f9d30ef9b60dbf2f33afcc4ffd699  04_results/results/gdsc2-ldo.log  S5/S7
+04_results/results/gdsc2-lpo.log  829999  3adfa7c4582c61952bce5c9a84156c1ca2b48fbcb28c3dde18e2512e78687b5b  998c155cbdc7bf40a3caec93fb94287e17a6caf4a836e6855ffac4bfd9945519  04_results/results/gdsc2-lpo.log  S5/S7
+04_results/results/gdsc2-report.log  5978  1a076b0c62679371e154284b01350d76999f82710b2d0c6a27663fc14ea03994  6006b303d370775e9bf24a2a07ec76efb5d00598b762f87d2ae45b758a59a33d  04_results/results/gdsc2-report.log  S5/S7
+04_results/results/local_floor_crossstudy.md  3368  122035021868ca47707815559e203bf0ae9c8b421853bae1dd390d1e671969db  122035021868ca47707815559e203bf0ae9c8b421853bae1dd390d1e671969db  04_results/results/local_floor_crossstudy.md  T3/S3
+04_results/results/mergecheck_GDSC2_PRISM_LDO.md  1747  0c98e9cb973eafd5dc715d35232989ee820617d4be52c72c313685568619bf5e  0c98e9cb973eafd5dc715d35232989ee820617d4be52c72c313685568619bf5e  04_results/results/mergecheck_GDSC2_PRISM_LDO.md  S1
+04_results/results/mergecheck_GDSC2_PRISM_b247_LDO.md  1675  3a11e747fa2939908da19505a8338936362de0d833cc573d2cf4cb30ad2367c3  3a11e747fa2939908da19505a8338936362de0d833cc573d2cf4cb30ad2367c3  04_results/results/mergecheck_GDSC2_PRISM_b247_LDO.md  S1
+04_results/results/mergecheck_GDSC2_PRISM_b500_LDO.md  1755  eeaab25eb35917a01070e2af9f00bc1d8ba52fadddfaaab255683afe61d63a77  eeaab25eb35917a01070e2af9f00bc1d8ba52fadddfaaab255683afe61d63a77  04_results/results/mergecheck_GDSC2_PRISM_b500_LDO.md  S1
+04_results/results/nz-01-prep.log  1460  cea9ca8c84f4bb9af9a764742c7ef42835998f924b76de38c9791a1a13fb0221  5028e633a70111a1e29cadb2a8a915a7cd9aec1effbda394c3d0b05eec07c04e  04_results/results/nz-01-prep.log  S5/S7
+04_results/results/nz-02-audit.log  3749  8829444ba56682604fb6659c85cdb991163b0a99afaee00a203c953be64d0faa  158b35c05a2ae1697f2b8dc48676247f30fa85f51959f1db6b00a245f33d034e  04_results/results/nz-02-audit.log  T6/S6
+04_results/results/nz-03-stepc-lco.log  20530  755257e696cf2d35514fa7b6fb0c043978db8d85300338ef944ff6a8750a660d  bbeb54ee0e0ca3d134b305ce384fb4b5b12931f242fa585efd14994da4bedd9b  04_results/results/nz-03-stepc-lco.log  S5/S7
+04_results/results/nz-03-stepc-ldo.log  20813  ac3ebeec56145183ee3e6ec8d31ec4a0da9d2cc1b6a7f7fc04ec9ad6e24c9489  97c210c368e45b5bc8fb998f1bfe40de86a6e95aae0dc421589d047bbb61cb5f  04_results/results/nz-03-stepc-ldo.log  S5/S7
+04_results/results/nz-03-stepc-lpo.log  20696  53358a30e78206195305ff68dde5024576ea1a493b3ee830ac8c038ea00cbd52  bcd809989137423987ffabc06c8bb3c541393660091cc5ce0b2cd1c773f9fffd  04_results/results/nz-03-stepc-lpo.log  S5/S7
+04_results/results/nz-04-crossstudy.log  419  5a1b496de299995e0f8153569231002d4e1c9b00908deaa5c3c6ea56d4d764b2  260adabda355faa0cb1418e4cdbbbc639614134e12a3dc5b52c0ba5e77abeab5  04_results/results/nz-04-crossstudy.log  S5/S7
+04_results/results/prism-01-prep-gdsc2-morgan.log  1349  8b1156a9d27e479d7952e2fd24dc7cc1fd47392ad18802e816d1c0fcf1a4cc8d  64181307f387ba218aeccd060e8a925e45321f0cb1e93ecf446295f4aaea2d3e  04_results/results/prism-01-prep-gdsc2-morgan.log  S5/S7
+04_results/results/prism-02-stepc-gdsc2-morgan.log  20965  ca5ce0a99a76bf05f23dfd3685df27dba250257cf682dbeebc65c37468a5e493  86a0d04f9921f32a388f8b5d4f329dba369e483f0e5bd2b1d679d84f215dffa5  04_results/results/prism-02-stepc-gdsc2-morgan.log  S5/S7
+04_results/results/prism-03-stepc-merged.log  21140  b3b7f069cedfebcfbb1221718edeef55e87f08d67d21e20efee6b4d07056cbae  f2da5df620e0725eeb9a497a54046588a4a230ea2a5f1bda5ffddc2203419579  04_results/results/prism-03-stepc-merged.log  S5/S7
+04_results/results/prism-04-audit.log  7879  f334b02523baced4e29a3e330552e178f72b5f151d5f9c04f1e5871abdd0759f  12513aeb18ed5587c765b79c955b53af3df3ba32eec15344f204f2b09bda87dc  04_results/results/prism-04-audit.log  T6/S6
+04_results/results/prism-05-stepc-merged-lr.log  21908  95b4a8d0cff291af5655c75afbb7145ce116903132f256477f9bb4f87b3cd2f7  e6caebab5799cc799415e298ed042af99c1f91bd9d3372f52ef284e1b8d247a6  04_results/results/prism-05-stepc-merged-lr.log  S5/S7
+04_results/results/prism-06-stepc-merged-cap.log  21935  974c6481fd703d971cf35a31c1ecc7aeb694d654443366b2ac2c03bb1a1b7080  ab5eca5bb17c416fc6430a5526dea53e75494a7b37797d8eec2f8495fd2c0b1f  04_results/results/prism-06-stepc-merged-cap.log  S5/S7
+04_results/results/prism-07-stepc-merged-30seed.log  43925  19e21009eeae2263f283c405bb340d811f0fac8f5df60755330ca1fb61b7cddf  ce9d254ef620e284b445532da3e9d00a0ecba4f429ed7404900c6497d871a1d3  04_results/results/prism-07-stepc-merged-30seed.log  S5/S7
+04_results/results/repr-01-prep-morgan.log  1471  0a7f5ada8449071f85a8aef9a0632d57e0e97146ecf42256e4366bf726daad0d  378e45239653078742f14866957a777732e9cacaa4e29d0df2e629407c9b9a57  04_results/results/repr-01-prep-morgan.log  S9
+04_results/results/repr-02-stepc.log  60680  15dc192496ff10b9c0f94b08102a4e545f3f6b9f72435bffd231de53a9bd6100  f9e3ac4a83b19603dac6775026bebef08488f22760d25e2cf6c8201e56f42ee2  04_results/results/repr-02-stepc.log  S9
+04_results/results/repr-03-gate.log  1583  2187a4936e4d0b3ddcd616b3aca6ca83b762d44a43e598d3d7b38d3a39989633  ac732231caae9b06b8194af15995dbc3c3916f55c0c2cc57d998ea6a7e6666e3  04_results/results/repr-03-gate.log  S9
+04_results/results/rev-01-prep-gdsc1.log  1467  bac24815152c6f57ca7d9b9e9d1c7a843f616c219ca93d47f573878c8bd74777  f55c8bbc7e2bc24c1acfd67d2797b4ac74a738553ec2c4c70a64b51d2463eb1e  04_results/results/rev-01-prep-gdsc1.log  S5/S7
+04_results/results/rev-02-audit.log  3727  c11de58f6b9b034e5d646db74b2f471324002af55fc18e1afe585d0a2fd848ca  016313ccd2af97c463ae26d994e6f73bd84922f315a7876b6c5b3e4f38901597  04_results/results/rev-02-audit.log  T6/S6
+04_results/results/rev-03-stepc-lpo.log  20667  05637a961d8fcc80c284b4408553434de835adcb2581e74f5aac3b9a8643a832  f157fb2c603d5c129069b06846234f8855b3be1036ef188f939370c31bf440ec  04_results/results/rev-03-stepc-lpo.log  S5/S7
+04_results/results/rev-04-crossstudy.log  3069  1f85b035c78591f88e3fb6358b42cc754605fb453589c58fb380ba93b522eedd  1531f9d4166c4809d4657314716e75c3a478eecdcc9748f62020d08f529b4460  04_results/results/rev-04-crossstudy.log  S5/S7
+04_results/results/rev-05-boot-seen.log  3747  12e7473e3716cd44eda16b07460aec32d164ec88e760437342947e9435bbd50e  35621ead01fef6dedfe6f17dc9a7b21bee6a67ce4b419c52242808f2760cbfdd  04_results/results/rev-05-boot-seen.log  S5/S7
+04_results/results/rev-06-boot-unseen.log  3719  8df1ea8c8bec088831d62e8408ef61fb02f7815d416e04b46b534b73c1e8188f  60909d51ee7fca233bccf09691bbca7d1a3e555f73276b56df099d6e3e6da60e  04_results/results/rev-06-boot-unseen.log  S5/S7
+04_results/results/rev-07-boot-morgan-ungated.log  8801  594baf1e59531036efdc1a427d71322c589d08434fbc58eac428c52da0f1628d  1462234d6d373978eef6b8d78c7106c017233b7f34c30d5815f4139565131f45  04_results/results/rev-07-boot-morgan-ungated.log  S5/S7
+04_results/results/rev-08-boot-morgan-control.log  8816  98ece9e58b50d9f65a894ac33d60054340d643bcebb19d61699091263f61c47e  7cdd0ff6e2cea22d5a138296bdfef7e08314d7ece18f85fa5c7ae48af922872d  04_results/results/rev-08-boot-morgan-control.log  S5/S7
+04_results/results/row_matched_comparison.md  3313  4ef31c2e10ac857c02399b6cef6c894d0bfe0dfc8171e149bfc793573564d30e  4ef31c2e10ac857c02399b6cef6c894d0bfe0dfc8171e149bfc793573564d30e  04_results/results/row_matched_comparison.md  T3/S3
+04_results/results/stepc_CTRPv2_LPO.md  4174  54d5f0c7a788009a3a8968d7c63a41b9c1c9957be6d8cd8ddcfbf9e84a763f52  043754d43b92f74ee548ba90a266ab609130314c3ac7d5066efa1641d50cc27c  04_results/results/stepc_CTRPv2_LPO.md  S1
+04_results/results/stepc_GDSC1_nz_LPO.md  4179  3530fcaf40300b8d15c7a16387808535baec873b1ae7bbdc2b65f0982f44aa88  08b9c6484aaca9a4351cdc689a8fbd0f927d36cdc89234b352d158fe943db9c5  04_results/results/stepc_GDSC1_nz_LPO.md  S1
+04_results/results/stepc_GDSC2_LCO.md  3760  bda8950475bd33ba700181c9f25fc8cf3289695d34d3ef2a22fea6b8ebe43c04  3c754c8fdda010df9176ab690df9fc95491176faf209a8e0a3d69959338918e3  04_results/results/stepc_GDSC2_LCO.md  control
+04_results/results/stepc_GDSC2_LDO.md  3945  f775b32759eebdd9e93d1626f377ea65738f647c767d23ed27932d009fce68aa  31a8a98d0c0a51485083f37c45888f6c29bb287323f68bea707052174d723968  04_results/results/stepc_GDSC2_LDO.md  control
+04_results/results/stepc_GDSC2_LPO.md  3990  14b8c1caaf1b2851c8fada373bf393894d179a837dd4581077aa1d4f43ed59ce  4a4dad4b56d5a152d8be67bb7fb0f1668e1907a08f510549e754462482ce1d36  04_results/results/stepc_GDSC2_LPO.md  control
+04_results/results/stepc_GDSC2_PRISM_LDO.md  9665  7e8c2bf7321c7c21f4af899193e0fd17bbf0899d860f9f4ab759e11d75cbeb95  6d565694e9be1510d76f66a74b9c1f508f103ae554444d9526fc81d7ded6eef2  04_results/results/stepc_GDSC2_PRISM_LDO.md  S1
+04_results/results/stepc_GDSC2_PRISM_LDO_cap.md  4317  eda576e09a186da9a7635707654d93ec333f40c00b17a3f33eac584acc90fbaa  050dcbf6cf9c58b787acdd6d38921addb4b219c98ae75ec3c77f25a9d53e24e0  04_results/results/stepc_GDSC2_PRISM_LDO_cap.md  S1
+04_results/results/stepc_GDSC2_PRISM_LDO_lr2e4.md  4329  893fae894ef4d70d3ccbc4b8100f3048a7204d725417357d524afc955fd7ebf9  8499ac7d5e882320c1de63e36b3164ad828901315214ec586ab43743c9ecd6a7  04_results/results/stepc_GDSC2_PRISM_LDO_lr2e4.md  S1
+04_results/results/stepc_GDSC2_PRISM_LPO.md  9845  413c503de6165fa89a0179eb02fd30c8b4ae14d783abcaf0c414753ef2df39fb  4b9ccd57962de98fba7104e45f2c8913712f131a09954b742aa45c7b9ed50454  04_results/results/stepc_GDSC2_PRISM_LPO.md  S1
+04_results/results/stepc_GDSC2_PRISM_b247_LDO.md  9708  469d8b6ce0e16ca016eeaea393dfa33f3db249f748b211c1b86ecaa812934080  762e0a359f8f005e3cb6b1428cb3d0812401f681598f42753240f0de37208be2  04_results/results/stepc_GDSC2_PRISM_b247_LDO.md  S1
+04_results/results/stepc_GDSC2_PRISM_b500_LDO.md  9737  fa7688309abdb421e54cd6fdf2301a2c9279a9a7039c8186f9f742bd53de3fd9  8b59618f9a9d3676fe8055e88d01a5aad0802cea30cae27d828a2a6909fbfacd  04_results/results/stepc_GDSC2_PRISM_b500_LDO.md  S1
+04_results/results/stepc_GDSC2_morgan_LDO.md  4007  b873db26a1b64597f9a27a351f28a0ad183c4aa1b79a58c27056b9d0d8eb70ff  76c2608fd91d8b803dbd3e49ed5fa2d10b051435fd0f8a16e8fc3819b026f91c  04_results/results/stepc_GDSC2_morgan_LDO.md  S1
+04_results/results/stepc_GDSC2_nz_LCO.md  4075  05b5167dcbbe0fc61366d97438dcd63c89060f113dbc60eefb1a074eb5f1dfb7  d3f1db503e592c5dcea2f462bcefd91b7951bf2c5309896c16babd8213a3d73f  04_results/results/stepc_GDSC2_nz_LCO.md  T2/S2
+04_results/results/stepc_GDSC2_nz_LDO.md  4067  bcd4dff1dcdf97d014df1c7bca852911b1137fe9e8cc1826bdf21313ecb32318  60002ab059c7d9b87738e61f556eb63a09028eef3f1b402e375c2f4a90e3a435  04_results/results/stepc_GDSC2_nz_LDO.md  T2/S2
+04_results/results/stepc_GDSC2_nz_LDO_scaffold.md  9240  a7c13ac3ba696b53339c0b27665c2b3afcffe4ab7b7e2d6bf06f38edee920e7c  79519fbec20fafa6684860a772658cf860effe6f2e7621bef1677611b3ec18e5  04_results/results/stepc_GDSC2_nz_LDO_scaffold.md  T2/S2
+04_results/results/stepc_GDSC2_nz_LPO.md  4179  b4c4d869e8634703266f03d30f42e2260ad5bade90b1afe20a4102a76a539c06  bc4c13ae888ad6aaccd17880f353be311472ea179eb078cbc804de962e88b6ad  04_results/results/stepc_GDSC2_nz_LPO.md  T2/S2
+04_results/results/stepc_GDSC2_nz_morgan_LDO_scaffold.md  9330  78edf7bf822cbb43d094f5f868f7504bf51acdc0064b8fe8618e71e2405cfcaa  a953be3cbdaa56eb0a20cac31f9c0245934f9056d792565c6e5b38f319bf7c02  04_results/results/stepc_GDSC2_nz_morgan_LDO_scaffold.md  S1
+04_results/results/stepc_TOYv1_LDO.md  2411  e09cf1155682f76705236fbb8737f5f0c0302c181e07db076d8bd3832bab5e91  c03373f539d1ace56aefc2a712ccb0b444bf6d792e7a4f2585b66a5ff4422cce  04_results/results/stepc_TOYv1_LDO.md  control
+04_results/results/stepc_boot_vslocal.md  5213  657fe174246c70db267dd90476d22329735e24e54db4a409efdb34f4d3e65dad  657fe174246c70db267dd90476d22329735e24e54db4a409efdb34f4d3e65dad  04_results/results/stepc_boot_vslocal.md  T5/S8
+04_results/results/stepc_local_floor.md  6258  1501de5e4e28ed671256cbc4363f3ddde0e0f4e096342c157bdf7859d5a3e295  1501de5e4e28ed671256cbc4363f3ddde0e0f4e096342c157bdf7859d5a3e295  04_results/results/stepc_local_floor.md  T5/S8
+04_results/results/xs-01-ctrpv2-lpo.log  1257  ff36237eeb76394c4715a00b2b2ea29895035bb3755d4a01822cd44e47465db4  fd771a833139dd7e49fe58cc5c1c03b2be5e02558161e715d95265b6f58256c4  04_results/results/xs-01-ctrpv2-lpo.log  S4
+04_results/results/xs-02-ctrpv2-lpo.log  659300  059761ed9744c2b8c24562832f56fb2ef262fa42d6e441d82ac553cbf5492728  39517d57b5c173de19990c9c32bdae349a03a13d7021da6fae49b58046905827  04_results/results/xs-02-ctrpv2-lpo.log  S4
+04_results/results/xs-03-report.log  5368  a0c142743169b8335af4b6336a84bb1bd475b8517f8ca1b39425aa90b8d1b6c6  55a698f6b9efd211376a5ee2d0e071f0a8fdc306a741ccc178be15c30b6dae57  04_results/results/xs-03-report.log  S4
+04_results/results/xs-04-gdsc2-gdsc1-lpo.log  636496  8aafe9275ee40211d48307ad6daab4b0898ebb0bb300fbc1407a18eca4dd9115  27d49a474e90adab82f6273eb348e4aa3bbae1bdade5d4fb8e1e3658eb892626  04_results/results/xs-04-gdsc2-gdsc1-lpo.log  S4
+04_results/results/xs-05-report.log  3044  e22b3acfc42187f5df300ee926d0bc644c2f4662a8741c6d710e460d1fa8be3c  79c5ff123f5667da8bf7f96fa7bc5aa8cbb22995006fac2a82e63d3a5f6a342f  04_results/results/xs-05-report.log  S4
+04_results/results/xs_agreement.md  2070  50af3bdadd25e6875229c5c50bfc1c83b2c4b501712a3ffa7cd8f8c717129a19  50af3bdadd25e6875229c5c50bfc1c83b2c4b501712a3ffa7cd8f8c717129a19  04_results/results/xs_agreement.md  T6/S6
+06_server/logs/xsboot.log  10927  1662fccfcb8afd6acc41d21d3df8922a08dcfa47e94303fe6043180672e979c0  a12b6f55d938b1f928221d5a72803544df0733d05b3a45bb285084260f66c03f  06_server/logs/xsboot.log  T3/S3
+06_server/logs/xsboot2.log  2722  6b0fa8a55ebb3da857130e78f7cbb3cdbd8a219b6b0fb560b4159d3ea808f0c2  b4f5006a5032d1eb5e7926d2b4ab94baea3712389eaa1af13801e18d8506186b  06_server/logs/xsboot2.log  T3/S3
+06_server/results/boot_vslocal_full.txt  10756  7eb3056d8d3bc6f5386f3e4a65c566d82df27784b3d2e4ac7aa038a79a57957b  7eb3056d8d3bc6f5386f3e4a65c566d82df27784b3d2e4ac7aa038a79a57957b  06_server/results/boot_vslocal_full.txt  T5/S8
+06_server/results/boot_vslocal_rerun9_20261211.txt  17905  f1a49fd92ba155786f105874da87368cd473bcbfeed3d25fc5e0f1d511bfade9  f1a49fd92ba155786f105874da87368cd473bcbfeed3d25fc5e0f1d511bfade9  06_server/results/boot_vslocal_rerun9_20261211.txt  T5/S8
+06_server/results/boot_vslocal_rerun9_20261211_part2.txt  14479  0f05c80c59bcc96d9cbc1074473ebdcd8b19a392081acc0f915b8f84d2019127  0f05c80c59bcc96d9cbc1074473ebdcd8b19a392081acc0f915b8f84d2019127  06_server/results/boot_vslocal_rerun9_20261211_part2.txt  T5/S8
+06_server/results/boot_xs_nz_fwd_LPO_20261211.txt  10579  353c6d850c71f6aee024ca2b423c1b1fdf0067b5b8ad608c8c5397646e8537ec  353c6d850c71f6aee024ca2b423c1b1fdf0067b5b8ad608c8c5397646e8537ec  06_server/results/boot_xs_nz_fwd_LPO_20261211.txt  T3/S3
+06_server/results/stepc_boot_vslocal_generated.md  2675  2c687ff72d0625cc67d682585e25f9f16eb1b0f889a6a8c2304f04dbd050a99d  2c687ff72d0625cc67d682585e25f9f16eb1b0f889a6a8c2304f04dbd050a99d  06_server/results/stepc_boot_vslocal_generated.md  T5/S8 [bonus]
+06_server/results/xs_localfloor_boot_20261211.txt  7260  8657d18ee227520cd6a5fc57f489f9d2fe7f29ee6e64df84920a710f7ef7fa1a  8657d18ee227520cd6a5fc57f489f9d2fe7f29ee6e64df84920a710f7ef7fa1a  06_server/results/xs_localfloor_boot_20261211.txt  T4
+
+total_files=129  (approved=128 + bonus=1)  total_bytes=9730803
+anonymized_files=102  unchanged_files=27

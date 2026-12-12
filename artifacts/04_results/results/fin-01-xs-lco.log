@@ -1,0 +1,63 @@
+# job   : fin-01-xs-lco
+# script: 17_stepc_crossstudy.py
+# args  : --stepc-dir results/stepc_GDSC2_nz_LCO --train-data data/processed/GDSC2_nz --mode LCO --test GDSC1 --dump-preds-root results --csv results/stepc_xs_GDSC2_nz_LCO.csv --publish
+# host  : analysis-server
+# start : 2026-12-03T18:05:05+09:00
+
+train    : GDSC2_nz (데이터셋 GDSC2)  (199,053 pairs, 1010 cells, 246 drugs)
+label    : AUC_curvecurator   genes: landmark_genes_reduced   drugs: chemberta
+genes    : 270/270 selected on GDSC2
+scaler   : 학습 피처 재현 확인 (최대 편차 0)
+seeds    : 10개  (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+device   : cuda
+
+--- GDSC1 ---
+  cells  : 1010 · 결측 유전자 0/270
+  [warn] 69 drugs had no chemberta features; filled with 0
+  drugs  : 특징 0벡터 69개 제외
+  pairs  : 252,217/316,506 · 학습에서 본 세포주 100.0% · 본 약물 42.1%
+  겹침   : seed 0 에서 학습 쌍 72,418개 제외 → 채점 179,799행
+  dumped : $DRP_ROOT/results/xsboot_GDSC2_nz_LCO_GDSC1  (seed 별 179,799 행 전후 x 10 seed)
+  dumped : $DRP_ROOT/results/xsboot_GDSC2_nz_LCO_GDSC1_seen  (seed 별 33,830 행 전후 x 10 seed)
+  dumped : $DRP_ROOT/results/xsboot_GDSC2_nz_LCO_GDSC1_unseen  (seed 별 145,969 행 전후 x 10 seed)
+
+wrote $DRP_ROOT/results/stepc_xs_GDSC2_nz_LCO.csv
+
+==============================================================================
+Step C — GDSC2_nz 학습 / LCO / 10 seed
+==============================================================================
+
+--- rmse  (낮을수록 좋다) ---
+               within     GDSC1    dfull   dmatch
+  model        0.1019    0.2082  +0.1063  +0.0984
+  me_only      0.1079    0.2072  +0.0993  +0.0908
+
+--- drug_r  (높을수록 좋다) ---
+               within     GDSC1    dfull   dmatch
+  model        0.2187    0.1347  +0.0840  +0.0963
+  me_only         nan    0.1358        —        —
+
+--- cell_r  (높을수록 좋다) ---
+               within     GDSC1    dfull   dmatch
+  model        0.7631    0.1849  +0.5783  +0.5772
+  me_only      0.7412    0.2171  +0.5241  +0.5189
+
+  dfull/dmatch: 양수 = 연구가 바뀌면서 나빠졌다.
+  me_only = 같은 모델의 mean-effects 항만 (f_theta 끔). 우리 쪽 floor다.
+
+--- GDSC1: 학습에서 본 약물 / 못 본 약물 분리 ---
+                  seen     rmse   drug_r     unseen     rmse   drug_r
+  model          34,172   0.1715   0.1372    145,969   0.2158   0.1330
+  me_only        34,172   0.1729   0.0719    145,969   0.2144   0.1770
+  못 본 약물 쪽은 b_d = 0 이고 f_theta 도 그 약물을 본 적이 없다 —
+  다른 연구에 들어앉은 LDO 다. 두 쪽이 다르면 cross-study 낙폭의
+  정체는 연구 변화가 아니라 미지 약물이다.
+
+  GDSC1: model 0.2082 vs me_only 0.2072 → floor 를 못 넘었다  (n=180,141, 약물 309, 세포주 943, 본 약물 42%)
+
+seed 간 표준편차는 CSV 의 *_sd 열에 있다. 그 안쪽 차이는 우위가 아니다.
+
+published: $DRP_ROOT/control-jobd/results/crossstudy_stepc_GDSC2_nz_LCO.md
+
+# end   : 2026-12-03T18:05:27+09:00
+# rc    : 0  (22s)

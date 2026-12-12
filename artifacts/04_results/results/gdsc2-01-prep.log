@@ -1,0 +1,40 @@
+# job   : gdsc2-01-prep
+# script: 06_prepare_stepc_data.py
+# args  : GDSC2 --gene-list landmark_genes_reduced --drug-features chemberta
+# host  : analysis-server
+# start : 2026-11-16T15:30:03+09:00
+
+reading $DRP_ROOT/data/drevalpy/GDSC2/GDSC2.csv
+  responses: 234,436 rows -> 234,436 unique (cell, drug) pairs
+  gene list landmark_genes_reduced: 270/270 present
+  cell features: 1010 cell lines x 270 features
+  pairs kept after matching cell features: 229,229 / 234,436
+  [warn] 41 drugs had no chemberta features; filled with 0
+  drug features (chemberta): 287 drugs x 768
+  SMILES present for 246/287 drugs (scaffold LDO partial)
+
+wrote $DRP_ROOT/data/processed/GDSC2/
+{
+  "dataset": "GDSC2",
+  "label": "AUC_curvecurator",
+  "drug_features": "chemberta",
+  "gene_list": "landmark_genes_reduced",
+  "add_omics": [],
+  "standardized": true,
+  "n_pairs": 229229,
+  "n_cells": 1010,
+  "n_drugs": 287,
+  "cell_dim": 270,
+  "drug_dim": 768,
+  "smiles_coverage": "246/287"
+}
+
+다음 단계:
+  python $DRP_ROOT/scripts/03_train_meanfx.py \
+    --pairs $DRP_ROOT/data/processed/GDSC2/pairs.parquet \
+    --cell-feat $DRP_ROOT/data/processed/GDSC2/cell_feat.npz \
+    --drug-feat $DRP_ROOT/data/processed/GDSC2/drug_feat.npz \
+    --test-mode LDO --scaffold-ldo --seed 0
+
+# end   : 2026-11-16T15:30:07+09:00
+# rc    : 0  (4s)

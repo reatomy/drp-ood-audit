@@ -1,0 +1,10 @@
+# job   : nz-04-crossstudy
+# script: 17_stepc_crossstudy.py
+# args  : --stepc-dir results/stepc_GDSC2_nz_LPO --train-data data/processed/GDSC2_nz --mode LPO --test GDSC1 --dump-preds-root results --csv results/stepc_xs_GDSC2_nz_LPO.csv --publish
+# host  : analysis-server
+# start : 2026-11-30T16:14:41+09:00
+
+manifest 없음: data/processed/GDSC2_nz/manifest.json
+
+# end   : 2026-11-30T16:14:43+09:00
+# rc    : 1  (2s)

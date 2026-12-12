@@ -1,0 +1,10 @@
+# job   : agr-02-agreement-rev
+# script: 25_xs_agreement.py
+# args  : --drevalpy-run results/xs_20261203_1845 --train GDSC1 --mode LPO --test GDSC2 --stepc-pairs results/pairs/xspairs_GDSC1_nz_LPO_GDSC2.csv --cell-map data/drevalpy/GDSC2/cell_line_names.csv
+# host  : analysis-server
+# start : 2026-12-09T17:55:38+09:00
+
+results/xs_20261203_1845 에서 GDSC1/LPO 를 찾지 못했다
+
+# end   : 2026-12-09T17:55:39+09:00
+# rc    : 1  (1s)

@@ -1,0 +1,185 @@
+
+===== xsboot_GDSC1_nz_LPO_GDSC2_unseen_vslocal  (mode LPO) =====
+10 seed(s) for LPO: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+
+--- seed 0  (98,489 test rows) ---
+  RMSE    naive 0.0952 -> model 0.1736   Δ +0.0784  95% CI [+0.0775, +0.0793]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2390 -> model 0.0888   Δ -0.1502  95% CI [-0.1744, -0.1253]  P(better)=0.00  유의하게 열세
+--- seed 1  (98,489 test rows) ---
+  RMSE    naive 0.0952 -> model 0.1741   Δ +0.0789  95% CI [+0.0780, +0.0798]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2390 -> model 0.0869   Δ -0.1530  95% CI [-0.1797, -0.1257]  P(better)=0.00  유의하게 열세
+--- seed 2  (98,489 test rows) ---
+  RMSE    naive 0.0952 -> model 0.1734   Δ +0.0782  95% CI [+0.0773, +0.0790]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2390 -> model 0.0743   Δ -0.1651  95% CI [-0.1886, -0.1407]  P(better)=0.00  유의하게 열세
+--- seed 3  (98,489 test rows) ---
+  RMSE    naive 0.0952 -> model 0.1719   Δ +0.0766  95% CI [+0.0758, +0.0775]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2390 -> model 0.0833   Δ -0.1556  95% CI [-0.1796, -0.1302]  P(better)=0.00  유의하게 열세
+--- seed 4  (98,489 test rows) ---
+  RMSE    naive 0.0952 -> model 0.1709   Δ +0.0757  95% CI [+0.0748, +0.0765]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2390 -> model 0.0809   Δ -0.1585  95% CI [-0.1829, -0.1332]  P(better)=0.00  유의하게 열세
+--- seed 5  (98,489 test rows) ---
+  RMSE    naive 0.0952 -> model 0.1752   Δ +0.0800  95% CI [+0.0791, +0.0809]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2390 -> model 0.0838   Δ -0.1556  95% CI [-0.1799, -0.1300]  P(better)=0.00  유의하게 열세
+--- seed 6  (98,489 test rows) ---
+  RMSE    naive 0.0952 -> model 0.1746   Δ +0.0794  95% CI [+0.0785, +0.0802]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2390 -> model 0.0861   Δ -0.1530  95% CI [-0.1785, -0.1256]  P(better)=0.00  유의하게 열세
+--- seed 7  (98,489 test rows) ---
+  RMSE    naive 0.0952 -> model 0.1727   Δ +0.0775  95% CI [+0.0767, +0.0783]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2390 -> model 0.0808   Δ -0.1575  95% CI [-0.1837, -0.1330]  P(better)=0.00  유의하게 열세
+--- seed 8  (98,489 test rows) ---
+  RMSE    naive 0.0952 -> model 0.1737   Δ +0.0785  95% CI [+0.0776, +0.0794]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2390 -> model 0.0864   Δ -0.1525  95% CI [-0.1799, -0.1263]  P(better)=0.00  유의하게 열세
+--- seed 9  (98,489 test rows) ---
+  RMSE    naive 0.0952 -> model 0.1758   Δ +0.0806  95% CI [+0.0797, +0.0815]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2390 -> model 0.0780   Δ -0.1612  95% CI [-0.1849, -0.1357]  P(better)=0.00  유의하게 열세
+
+==============================================================================
+LPO — 10개 seed 종합 (각 seed는 다른 split + 다른 초기화)
+==============================================================================
+  RMSE     Δ 평균 +0.0784  (seed 간 표준편차 0.0015)  모델 우세 0/10 seed  · 1-표본 t 검정 p=0.000
+  drug_r   Δ 평균 -0.1561  (seed 간 표준편차 0.0045)  모델 우세 0/10 seed  · 1-표본 t 검정 p=0.000
+
+  seed 내 bootstrap에서 유의: RMSE 0/10 · drug_r 0/10
+
+  판정: 유의하게 열세 — 모델이 floor보다 나쁘다. 10/10 seed 에서 열세이고 seed 간 검정이 유의하다 (t p=0.000, 부호검정 p=0.002).
+  (근거: 우세 0/10 · t p=0.000 · 부호검정 p=0.002 · seed 내 유의 0/10)
+[rc=0] xsboot_GDSC1_nz_LPO_GDSC2_unseen_vslocal
+
+===== xsboot_GDSC2_nz_LCO_GDSC1_vslocal  (mode LCO) =====
+10 seed(s) for LCO: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+
+--- seed 0  (179,799 test rows) ---
+  RMSE    naive 0.1334 -> model 0.2075   Δ +0.0741  95% CI [+0.0732, +0.0750]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3285 -> model 0.1505   Δ -0.1778  95% CI [-0.1968, -0.1579]  P(better)=0.00  유의하게 열세
+--- seed 1  (180,313 test rows) ---
+  RMSE    naive 0.1333 -> model 0.2086   Δ +0.0753  95% CI [+0.0745, +0.0762]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3229 -> model 0.1376   Δ -0.1856  95% CI [-0.2111, -0.1607]  P(better)=0.00  유의하게 열세
+--- seed 2  (180,333 test rows) ---
+  RMSE    naive 0.1333 -> model 0.2084   Δ +0.0751  95% CI [+0.0743, +0.0760]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3203 -> model 0.1242   Δ -0.1962  95% CI [-0.2227, -0.1692]  P(better)=0.00  유의하게 열세
+--- seed 3  (179,877 test rows) ---
+  RMSE    naive 0.1329 -> model 0.2086   Δ +0.0757  95% CI [+0.0748, +0.0766]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3272 -> model 0.1348   Δ -0.1922  95% CI [-0.2204, -0.1638]  P(better)=0.00  유의하게 열세
+--- seed 4  (180,305 test rows) ---
+  RMSE    naive 0.1331 -> model 0.2081   Δ +0.0750  95% CI [+0.0742, +0.0758]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3170 -> model 0.1737   Δ -0.1432  95% CI [-0.1656, -0.1203]  P(better)=0.00  유의하게 열세
+--- seed 5  (179,917 test rows) ---
+  RMSE    naive 0.1329 -> model 0.2080   Δ +0.0751  95% CI [+0.0743, +0.0760]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3252 -> model 0.0909   Δ -0.2339  95% CI [-0.2633, -0.2055]  P(better)=0.00  유의하게 열세
+--- seed 6  (180,351 test rows) ---
+  RMSE    naive 0.1332 -> model 0.2076   Δ +0.0744  95% CI [+0.0735, +0.0752]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3269 -> model 0.1311   Δ -0.1964  95% CI [-0.2228, -0.1703]  P(better)=0.00  유의하게 열세
+--- seed 7  (180,053 test rows) ---
+  RMSE    naive 0.1332 -> model 0.2086   Δ +0.0754  95% CI [+0.0745, +0.0763]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3251 -> model 0.1469   Δ -0.1780  95% CI [-0.2009, -0.1540]  P(better)=0.00  유의하게 열세
+--- seed 8  (180,100 test rows) ---
+  RMSE    naive 0.1332 -> model 0.2072   Δ +0.0740  95% CI [+0.0731, +0.0748]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3266 -> model 0.1045   Δ -0.2217  95% CI [-0.2511, -0.1931]  P(better)=0.00  유의하게 열세
+--- seed 9  (180,369 test rows) ---
+  RMSE    naive 0.1329 -> model 0.2090   Δ +0.0761  95% CI [+0.0752, +0.0770]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3195 -> model 0.1526   Δ -0.1664  95% CI [-0.1900, -0.1408]  P(better)=0.00  유의하게 열세
+
+==============================================================================
+LCO — 10개 seed 종합 (각 seed는 다른 split + 다른 초기화)
+==============================================================================
+  RMSE     Δ 평균 +0.0750  (seed 간 표준편차 0.0007)  모델 우세 0/10 seed  · 1-표본 t 검정 p=0.000
+  drug_r   Δ 평균 -0.1892  (seed 간 표준편차 0.0260)  모델 우세 0/10 seed  · 1-표본 t 검정 p=0.000
+
+  seed 내 bootstrap에서 유의: RMSE 0/10 · drug_r 0/10
+
+  판정: 유의하게 열세 — 모델이 floor보다 나쁘다. 10/10 seed 에서 열세이고 seed 간 검정이 유의하다 (t p=0.000, 부호검정 p=0.002).
+  (근거: 우세 0/10 · t p=0.000 · 부호검정 p=0.002 · seed 내 유의 0/10)
+[rc=0] xsboot_GDSC2_nz_LCO_GDSC1_vslocal
+
+===== xsboot_GDSC2_nz_LCO_GDSC1_seen_vslocal  (mode LCO) =====
+10 seed(s) for LCO: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+
+--- seed 0  (33,830 test rows) ---
+  RMSE    naive 0.1408 -> model 0.1743   Δ +0.0335  95% CI [+0.0321, +0.0349]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2988 -> model 0.1207   Δ -0.1786  95% CI [-0.2161, -0.1412]  P(better)=0.00  유의하게 열세
+--- seed 1  (34,344 test rows) ---
+  RMSE    naive 0.1405 -> model 0.1708   Δ +0.0304  95% CI [+0.0288, +0.0319]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2764 -> model 0.1394   Δ -0.1365  95% CI [-0.1775, -0.0940]  P(better)=0.00  유의하게 열세
+--- seed 2  (34,364 test rows) ---
+  RMSE    naive 0.1405 -> model 0.1728   Δ +0.0322  95% CI [+0.0307, +0.0338]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2765 -> model 0.1480   Δ -0.1284  95% CI [-0.1656, -0.0882]  P(better)=0.00  유의하게 열세
+--- seed 3  (33,908 test rows) ---
+  RMSE    naive 0.1391 -> model 0.1708   Δ +0.0318  95% CI [+0.0302, +0.0333]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2847 -> model 0.1588   Δ -0.1257  95% CI [-0.1685, -0.0813]  P(better)=0.00  유의하게 열세
+--- seed 4  (34,336 test rows) ---
+  RMSE    naive 0.1393 -> model 0.1708   Δ +0.0315  95% CI [+0.0300, +0.0331]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2684 -> model 0.1587   Δ -0.1098  95% CI [-0.1512, -0.0697]  P(better)=0.00  유의하게 열세
+--- seed 5  (33,948 test rows) ---
+  RMSE    naive 0.1382 -> model 0.1701   Δ +0.0319  95% CI [+0.0305, +0.0334]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2869 -> model 0.0868   Δ -0.2009  95% CI [-0.2472, -0.1568]  P(better)=0.00  유의하게 열세
+--- seed 6  (34,382 test rows) ---
+  RMSE    naive 0.1401 -> model 0.1724   Δ +0.0323  95% CI [+0.0308, +0.0338]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2880 -> model 0.1441   Δ -0.1446  95% CI [-0.1847, -0.1018]  P(better)=0.00  유의하게 열세
+--- seed 7  (34,084 test rows) ---
+  RMSE    naive 0.1403 -> model 0.1725   Δ +0.0322  95% CI [+0.0307, +0.0338]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2823 -> model 0.1402   Δ -0.1415  95% CI [-0.1837, -0.1026]  P(better)=0.00  유의하게 열세
+--- seed 8  (34,131 test rows) ---
+  RMSE    naive 0.1402 -> model 0.1702   Δ +0.0300  95% CI [+0.0285, +0.0315]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2849 -> model 0.1175   Δ -0.1680  95% CI [-0.2127, -0.1243]  P(better)=0.00  유의하게 열세
+--- seed 9  (34,400 test rows) ---
+  RMSE    naive 0.1387 -> model 0.1705   Δ +0.0318  95% CI [+0.0303, +0.0334]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2673 -> model 0.1577   Δ -0.1103  95% CI [-0.1508, -0.0698]  P(better)=0.00  유의하게 열세
+
+==============================================================================
+LCO — 10개 seed 종합 (각 seed는 다른 split + 다른 초기화)
+==============================================================================
+  RMSE     Δ 평균 +0.0318  (seed 간 표준편차 0.0010)  모델 우세 0/10 seed  · 1-표본 t 검정 p=0.000
+  drug_r   Δ 평균 -0.1442  (seed 간 표준편차 0.0295)  모델 우세 0/10 seed  · 1-표본 t 검정 p=0.000
+
+  seed 내 bootstrap에서 유의: RMSE 0/10 · drug_r 0/10
+
+  판정: 유의하게 열세 — 모델이 floor보다 나쁘다. 10/10 seed 에서 열세이고 seed 간 검정이 유의하다 (t p=0.000, 부호검정 p=0.002).
+  (근거: 우세 0/10 · t p=0.000 · 부호검정 p=0.002 · seed 내 유의 0/10)
+[rc=0] xsboot_GDSC2_nz_LCO_GDSC1_seen_vslocal
+
+===== xsboot_GDSC2_nz_LCO_GDSC1_unseen_vslocal  (mode LCO) =====
+10 seed(s) for LCO: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+
+--- seed 0  (145,969 test rows) ---
+  RMSE    naive 0.1310 -> model 0.2144   Δ +0.0835  95% CI [+0.0825, +0.0844]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3658 -> model 0.1707   Δ -0.1951  95% CI [-0.2189, -0.1717]  P(better)=0.00  유의하게 열세
+--- seed 1  (145,969 test rows) ---
+  RMSE    naive 0.1310 -> model 0.2165   Δ +0.0856  95% CI [+0.0846, +0.0865]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3658 -> model 0.1364   Δ -0.2285  95% CI [-0.2582, -0.1970]  P(better)=0.00  유의하게 열세
+--- seed 2  (145,969 test rows) ---
+  RMSE    naive 0.1310 -> model 0.2160   Δ +0.0850  95% CI [+0.0841, +0.0860]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3658 -> model 0.1081   Δ -0.2579  95% CI [-0.2892, -0.2279]  P(better)=0.00  유의하게 열세
+--- seed 3  (145,969 test rows) ---
+  RMSE    naive 0.1310 -> model 0.2165   Δ +0.0855  95% CI [+0.0844, +0.0865]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3658 -> model 0.1185   Δ -0.2471  95% CI [-0.2774, -0.2183]  P(better)=0.00  유의하게 열세
+--- seed 4  (145,969 test rows) ---
+  RMSE    naive 0.1310 -> model 0.2160   Δ +0.0850  95% CI [+0.0841, +0.0860]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3658 -> model 0.1838   Δ -0.1819  95% CI [-0.2056, -0.1581]  P(better)=0.00  유의하게 열세
+--- seed 5  (145,969 test rows) ---
+  RMSE    naive 0.1310 -> model 0.2159   Δ +0.0849  95% CI [+0.0838, +0.0859]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3658 -> model 0.0936   Δ -0.2720  95% CI [-0.3064, -0.2392]  P(better)=0.00  유의하게 열세
+--- seed 6  (145,969 test rows) ---
+  RMSE    naive 0.1310 -> model 0.2150   Δ +0.0840  95% CI [+0.0831, +0.0850]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3658 -> model 0.1224   Δ -0.2434  95% CI [-0.2746, -0.2096]  P(better)=0.00  유의하게 열세
+--- seed 7  (145,969 test rows) ---
+  RMSE    naive 0.1310 -> model 0.2162   Δ +0.0852  95% CI [+0.0842, +0.0862]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3658 -> model 0.1515   Δ -0.2141  95% CI [-0.2393, -0.1892]  P(better)=0.00  유의하게 열세
+--- seed 8  (145,969 test rows) ---
+  RMSE    naive 0.1310 -> model 0.2149   Δ +0.0839  95% CI [+0.0829, +0.0849]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3658 -> model 0.0957   Δ -0.2700  95% CI [-0.3040, -0.2366]  P(better)=0.00  유의하게 열세
+--- seed 9  (145,969 test rows) ---
+  RMSE    naive 0.1310 -> model 0.2171   Δ +0.0861  95% CI [+0.0851, +0.0871]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3658 -> model 0.1491   Δ -0.2171  95% CI [-0.2456, -0.1886]  P(better)=0.00  유의하게 열세
+
+==============================================================================
+LCO — 10개 seed 종합 (각 seed는 다른 split + 다른 초기화)
+==============================================================================
+  RMSE     Δ 평균 +0.0849  (seed 간 표준편차 0.0008)  모델 우세 0/10 seed  · 1-표본 t 검정 p=0.000
+  drug_r   Δ 평균 -0.2328  (seed 간 표준편차 0.0307)  모델 우세 0/10 seed  · 1-표본 t 검정 p=0.000
+
+  seed 내 bootstrap에서 유의: RMSE 0/10 · drug_r 0/10
+
+  판정: 유의하게 열세 — 모델이 floor보다 나쁘다. 10/10 seed 에서 열세이고 seed 간 검정이 유의하다 (t p=0.000, 부호검정 p=0.002).
+  (근거: 우세 0/10 · t p=0.000 · 부호검정 p=0.002 · seed 내 유의 0/10)
+[rc=0] xsboot_GDSC2_nz_LCO_GDSC1_unseen_vslocal
+ALL_DONE Fri Dec 11 05:07:30 PM KST 2026

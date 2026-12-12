@@ -1,35 +1,54 @@
-# Out-of-distribution limits of drug response prediction: a benchmarking and evaluation-protocol audit
+# Target-Study Local Floors Outperform Transferred Predictors in Cancer Cell Line Drug Response Benchmarks
 
-Code for the manuscript *[title to be finalised]* (submitted to IEEE Access).
-The repository reproduces every table in the paper from public data. It contains
-no new predictive model claim: the paper reports where cell-line drug response
-models fail to beat a mean-effects baseline, and how common evaluation choices
-hide that failure.
+Code for the manuscript *Target-Study Local Floors Outperform Transferred
+Predictors in Cancer Cell Line Drug Response Benchmarks* (submitted to IEEE
+Access). The repository reproduces every table and figure in the paper from
+public data. It contains no new predictive model claim: the paper reports where
+cell-line drug response models fail to beat a mean-effects baseline, and how
+common evaluation choices hide that failure.
 
-> **Status:** pre-release (2026-12-11). Remaining before public release:
-> copyright holder in `LICENSE`, `CITATION.cff`, Zenodo DOI.
+> **Status:** pre-release (2026-12-12). Remaining before public release (await
+> author information): author list and ORCID/DOI in `CITATION.cff`, copyright
+> holder in `LICENSE`, Zenodo archive DOI.
 
 ## What is here
 
 `scripts/` holds the full pipeline. Scripts are numbered in the order they were
 written; the map below gives the order in which to run them for each result.
 
+Table and figure numbers below follow the submitted manuscript. The old→new
+numbering (the pre-revision draft used Tables 1–10) is recorded in
+`03_manuscript/figures/figure_map.md` and the figure-reorganization guide; for
+example old Table 5→new Table 3, old Table 8→new Table 4, old Table 9→new
+Table 5, old Table 10→new Table 6, and old Tables 3/4/6/7→Supplementary Tables
+S1/S2/S3/S4.
+
 | Paper result | Scripts |
 |---|---|
 | Table 1 — tuned trees vs the mean-effects floor (LPO/LCO/LDO) | `02_baselines.sh` (DrEvalPy) → `04_summarize_baselines.py`; checked by `10_audit.py` |
-| Table 2, Table 4 — residual model ("Step C") vs its own floor; interaction norm | `06_prepare_stepc_data.py` → `07_multiseed_stepc.sh` (runs `03_train_meanfx.py` per seed) → `08_paired_bootstrap.py` |
-| Table 3 — four axes (gene count, capacity, PRISM merge, input defects) | `13_merge_prism.py`, `22_merge_check.py`, `23_subsample_drugs.py`, then `07` → `08` |
-| Table 5, Table 6 — cross-study decomposition by drug membership | `17_stepc_crossstudy.py` → `08_paired_bootstrap.py` |
-| Table 7 — tree ensembles in-study vs transferred | `15_crossstudy.sh` (DrEvalPy) → `16_crossstudy_report.py` |
-| Table 8 — transferred models vs a target-study floor, with bootstrap CIs | `27_xs_localfloor_boot.py` (imports `16`) |
-| Table 9 — Step C vs the target-study floor | `17_stepc_crossstudy.py --dump-pairs` → `26_boot_vslocal.sh` (runs `08`) → `28_boot_summary.py` |
-| Discussion: conditional interaction term, ordering | `20_nonconformity.py`, `21_gate.py`, `24_trainpreds.py` |
-| Discussion: calibrated intervals | `18_conformal.py` |
-| Supplementary S1 — measurement-integrity audit | `10_audit.py`, `19_protocol_check.py`, `25_xs_agreement.py` |
+| Table 2, Supplementary Table S2 — residual model ("Step C") vs its own floor; interaction norm and validation epoch | `06_prepare_stepc_data.py` → `07_multiseed_stepc.sh` (runs `03_train_meanfx.py` per seed) → `08_paired_bootstrap.py` |
+| Supplementary Table S1 — four axes (gene count, capacity, PRISM merge, input defects) | `13_merge_prism.py`, `22_merge_check.py`, `23_subsample_drugs.py`, then `07` → `08` |
+| Table 3, Supplementary Table S3 — cross-study decomposition by drug membership | `17_stepc_crossstudy.py` → `08_paired_bootstrap.py` |
+| Supplementary Table S4 — tree ensembles in-study vs transferred | `15_crossstudy.sh` (DrEvalPy) → `16_crossstudy_report.py` |
+| Table 4 — transferred models vs a target-study floor, with bootstrap CIs | `27_xs_localfloor_boot.py` (imports `16`) |
+| Table 5, Supplementary Table S8 — residual network vs the target-study floor (summary and the 12-combination table) | `17_stepc_crossstudy.py --dump-pairs` → `26_boot_vslocal.sh` (runs `08`) → `28_boot_summary.py` |
+| Supplementary Table S9 — conditional interaction term, disagreement ordering, gating | `20_nonconformity.py`, `21_gate.py`, `24_trainpreds.py` |
+| Supplementary Table S10 — calibrated conformal intervals | `18_conformal.py` |
+| Supplementary Table S11 — synthetic rank-8 positive control | `03_train_meanfx.py` (synthetic verification run) |
+| Table 6, Supplementary Table S6 — measurement-integrity audit (defects and executable checks) | `10_audit.py`, `19_protocol_check.py`, `25_xs_agreement.py` |
+| Supplementary Tables S5, S7 — data/version provenance and tuning configurations | documentation tables (see `docs/REPRODUCE.md`, `docs/executed_jobs.tsv`) |
+| Exact p-values, the 87% overlap-gain reduction, and the seed 0–9 Table S3 column | `29_exact_pvalues.py` (recomputes from the raw bootstrap logs; `--self-test`) |
+| Figures 1–3, Supplementary Figure S1 | `figures/make_figures.py` (redrawn from the shipped CSVs) |
 | Environment and data | `00_setup_env.sh`, `00b_eval_env.sh`, `01_fetch_data.py`; gene-list repair `09_fix_gene_list.sh`, `11_fix_hparams_genelist.py`; report `05_report.sh` |
 
-`19_protocol_check.py --self-test`, `27_xs_localfloor_boot.py --self-test` run
-the pure-function checks without data.
+`19_protocol_check.py --self-test`, `27_xs_localfloor_boot.py --self-test`, and
+`29_exact_pvalues.py --self-test` run the pure-function checks without data.
+
+`artifacts/` ships every summary, report and bootstrap log the tables and
+figures are read from (~9.7 MB; see `artifacts/MANIFEST` and
+`docs/ARCHIVE_CANDIDATES.md`), each at a path mirroring its source
+(`artifacts/04_results/results/…`, `artifacts/06_server/…`), so the CPU-only
+checks in `docs/REPRODUCE.md` run from a clean clone with no server data.
 
 ## Environments
 
@@ -76,6 +95,15 @@ python scripts/01_fetch_data.py
 Exact commands for every table are in `docs/REPRODUCE.md`; the full record of
 executed jobs (script and arguments) is `docs/executed_jobs.tsv`.
 
+The three main figures and the supplementary figure are redrawn from the CSVs
+shipped in `figures/` (no server data needed):
+
+```
+python figures/make_figures.py        # needs matplotlib, pandas (numpy)
+```
+
 ## License and citation
 
-Released under the MIT License (see `LICENSE`). `TODO` CITATION.cff and Zenodo DOI.
+Released under the MIT License (see `LICENSE`). A `CITATION.cff` template is
+provided; its author list and DOI are `TODO` pending author information and the
+Zenodo archive.

@@ -1,0 +1,81 @@
+# job   : gdsc2-report
+# script: 05_report.sh
+# args  : GDSC2
+# host  : analysis-server
+# start : 2026-11-12T12:35:03+09:00
+
+dataset : GDSC2
+min_n   : 5
+  LCO  <- $DRP_ROOT/results/base_20261112_0145/base_20261112_0145/GDSC2
+  LPO  <- $DRP_ROOT/results/base_20261111_2155/base_20261111_2155/GDSC2
+  LDO  <- $DRP_ROOT/results/base_20261111_1805/base_20261111_1805/GDSC2
+
+============================================================================================
+LPO   (낮은 RMSE 순 · 7-fold 평균 ± 표준편차)
+============================================================================================
+model                                     RMSE          drug_r          cell_r  vs floor
+--------------------------------------------------------------------------------------------
+MultiViewXGBoost                1.0500±0.0055  0.3548±0.0122  0.8834±0.0018  ↓0.0636
+MultiViewLightGBM               1.0906±0.0065  0.3291±0.0101  0.8785±0.0018  ↓0.0231
+GradientBoosting                1.1000±0.0052  0.3188±0.0102  0.8780±0.0017  ↓0.0136
+RandomForest                    1.1078±0.0074  0.2657±0.0126  0.8822±0.0016  ↓0.0058
+NaiveMeanEffectsPredictor       1.1137±0.0080  0.3110±0.0102  0.8747±0.0026    <<< FLOOR
+KNNRegressor                    1.1448±0.0071  0.2138±0.0069  0.8752±0.0024  ↑0.0311  (floor 못 넘음)
+NaiveTissueDrugMeanPredictor    1.1451±0.0099  0.2430±0.0122  0.8767±0.0028  ↑0.0315  (floor 못 넘음)
+NaiveDrugMeanPredictor          1.1939±0.0086     nan±nan     0.8747±0.0026  ↑0.0803  (floor 못 넘음)
+ElasticNet                      1.7545±0.0187  0.2237±0.0091  0.6954±0.0073  ↑0.6408  (floor 못 넘음)
+Lasso                           1.8009±0.0133  0.2224±0.0091  0.6767±0.0074  ↑0.6873  (floor 못 넘음)
+NaiveCellLineMeanPredictor      2.5198±0.0088  0.3110±0.0103     nan±nan     ↑1.4062  (floor 못 넘음)
+NaiveTissueMeanPredictor        2.5293±0.0089  0.2416±0.0084     nan±nan     ↑1.4156  (floor 못 넘음)
+
+  floor(NaiveMeanEffects): RMSE 1.1137 · drug_r 0.3110
+  그룹 수: 약물 270개 · 세포주 926개 (각 fold에서 5개 이상 관측된 그룹만)
+
+============================================================================================
+LCO   (낮은 RMSE 순 · 7-fold 평균 ± 표준편차)
+============================================================================================
+model                                     RMSE          drug_r          cell_r  vs floor
+--------------------------------------------------------------------------------------------
+RandomForest                    1.1230±0.0036  0.2339±0.0284  0.9038±0.0035  ↓0.0247
+KNNRegressor                    1.1434±0.0073  0.2160±0.0172  0.8989±0.0028  ↓0.0042
+NaiveTissueDrugMeanPredictor    1.1447±0.0186  0.2409±0.0247  0.8994±0.0044  ↓0.0029
+MultiViewXGBoost                1.1451±0.0064  0.2065±0.0218  0.9018±0.0035  ↓0.0026
+NaiveMeanEffectsPredictor       1.1476±0.0075  0.2347±0.0321  0.8976±0.0032    <<< FLOOR
+MultiViewLightGBM               1.1478±0.0077  0.2210±0.0262  0.9012±0.0033  ↑0.0001  (floor 못 넘음)
+GradientBoosting                1.1574±0.0070  0.2040±0.0247  0.9005±0.0036  ↑0.0098  (floor 못 넘음)
+NaiveDrugMeanPredictor          1.1935±0.0092     nan±nan     0.8976±0.0032  ↑0.0459  (floor 못 넘음)
+ElasticNet                      1.7518±0.0076  0.2182±0.0287  0.7322±0.0064  ↑0.6042  (floor 못 넘음)
+Lasso                           1.8127±0.0106  0.2155±0.0268  0.7116±0.0072  ↑0.6651  (floor 못 넘음)
+NaiveTissueMeanPredictor        2.5305±0.0133  0.2347±0.0321     nan±nan     ↑1.3829  (floor 못 넘음)
+NaiveCellLineMeanPredictor      2.5487±0.0142     nan±nan        nan±nan     ↑1.4011  (floor 못 넘음)
+
+  floor(NaiveMeanEffects): RMSE 1.1476 · drug_r 0.2347
+  그룹 수: 약물 269개 · 세포주 134개 (각 fold에서 5개 이상 관측된 그룹만)
+
+============================================================================================
+LDO   (낮은 RMSE 순 · 7-fold 평균 ± 표준편차)
+============================================================================================
+model                                     RMSE          drug_r          cell_r  vs floor
+--------------------------------------------------------------------------------------------
+NaiveCellLineMeanPredictor      2.5052±0.1631  0.3049±0.0193     nan±nan     ↓0.0000
+NaiveMeanEffectsPredictor       2.5052±0.1631  0.3049±0.0193     nan±nan       <<< FLOOR
+NaiveTissueMeanPredictor        2.5279±0.1584  0.2355±0.0173     nan±nan     ↑0.0227  (floor 못 넘음)
+NaiveDrugMeanPredictor          2.5467±0.1580     nan±nan        nan±nan     ↑0.0416  (floor 못 넘음)
+NaiveTissueDrugMeanPredictor    2.5467±0.1580     nan±nan        nan±nan     ↑0.0416  (floor 못 넘음)
+Lasso                           2.5562±0.1763  0.1970±0.0158  0.0333±0.1426  ↑0.0510  (floor 못 넘음)
+ElasticNet                      2.5637±0.1625  0.1635±0.0355  0.0530±0.2141  ↑0.0585  (floor 못 넘음)
+MultiViewXGBoost                2.5895±0.1670  0.2967±0.0255  0.1849±0.1135  ↑0.0843  (floor 못 넘음)
+MultiViewLightGBM               2.6367±0.1347  0.3069±0.0240  0.1300±0.0711  ↑0.1315  (floor 못 넘음)
+GradientBoosting                2.6602±0.1280  0.1897±0.0770  0.1128±0.0921  ↑0.1550  (floor 못 넘음)
+KNNRegressor                    2.6693±0.3303  0.1912±0.0256  0.1852±0.2352  ↑0.1641  (floor 못 넘음)
+RandomForest                    2.8806±0.2588  0.1876±0.0835  0.1176±0.1327  ↑0.3754  (floor 못 넘음)
+
+  floor(NaiveMeanEffects): RMSE 2.5052 · drug_r 0.3049
+  그룹 수: 약물 41개 · 세포주 0개 (각 fold에서 5개 이상 관측된 그룹만)
+
+wrote $DRP_ROOT/results/baseline_GDSC2.csv
+
+published: control/results/baseline_GDSC2.md
+
+# end   : 2026-11-12T12:35:58+09:00
+# rc    : 0  (55s)

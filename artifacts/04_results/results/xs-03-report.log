@@ -1,0 +1,71 @@
+# job   : xs-03-report
+# script: 16_crossstudy_report.py
+# args  : --latest --publish
+# host  : analysis-server
+# start : 2026-11-28T03:22:05+09:00
+
+--latest -> $DRP_ROOT/results/xs_20261127_1425
+
+==============================================================================
+CTRPv2 / LPO — cross-study 일반화
+==============================================================================
+
+  !! 발현 스케일 불일치: GDSC1, GDSC2
+     CTRPv2 은 선형 TPM 이고 위 연구들은 log2 이다.
+     drevalpy 는 cross-study 특징을 테스트 연구 자기 파일에서 읽어
+     학습 연구로 맞춘 스케일러에 그대로 통과시킨다 (experiment.py:796).
+     네 트리 모델은 log2 보정을 하지 않는다 — 해당 열은 단위 오차이고
+     일반화 낙폭으로 읽으면 안 된다. 표에서 ! 로 표시된다.
+     Naive* 는 세포 특징을 쓰지 않으므로 유효하다.
+
+--- rmse  (낮을수록 좋다) ---
+  model                           within      CCLE    Δfull   Δmatch     GDSC1    Δfull   Δmatch     GDSC2    Δfull   Δmatch
+  GradientBoosting                0.1111   0.1464   +0.0353  +0.0215   0.2083!  +0.0972  +0.0887   0.1691!  +0.0580  +0.0450
+  MultiViewLightGBM               0.1099   0.1492   +0.0393  +0.0254   0.2136!  +0.1036  +0.0949   0.1742!  +0.0642  +0.0512
+  MultiViewXGBoost                0.0989   0.1529   +0.0539  +0.0463   0.2180!  +0.1191  +0.1114   0.1809!  +0.0820  +0.0720
+  NaiveCellLineMeanPredictor      0.1750   0.1974   +0.0224  -0.0271   0.2090   +0.0341  +0.0306   0.1581   -0.0169  -0.0281
+  NaiveDrugMeanPredictor          0.1207   0.1585   +0.0378  +0.0186   0.2012   +0.0805  +0.0689   0.1517   +0.0310  +0.0150
+  NaiveMeanEffectsPredictor       0.1110   0.1638   +0.0528  +0.0360   0.2033   +0.0923  +0.0842   0.1578   +0.0468  +0.0342
+  NaiveTissueDrugMeanPredictor    0.1131   0.1582   +0.0451  +0.0280   0.2017   +0.0886  +0.0785   0.1522   +0.0391  +0.0254
+  RandomForest                    0.1051   0.1512   +0.0461  +0.0339   0.2213!  +0.1162  +0.1062   0.1938!  +0.0887  +0.0759
+    Δ: 양수 = 연구가 바뀌면서 나빠졌다.  Δmatch 는 within 쪽을
+    해당 cross-study 파일의 약물로 제한한 값과 비교한 것이다.
+
+--- drug_r  (높을수록 좋다) ---
+  model                           within      CCLE    Δfull   Δmatch     GDSC1    Δfull   Δmatch     GDSC2    Δfull   Δmatch
+  GradientBoosting                0.3739   0.1314   +0.2425  +0.2940   0.0341!  +0.3398  +0.4173   0.0298!  +0.3440  +0.4130
+  MultiViewLightGBM               0.3862   0.1289   +0.2573  +0.3070  -0.0004!  +0.3866  +0.4595   0.0115!  +0.3747  +0.4425
+  MultiViewXGBoost                0.4567   0.2421   +0.2147  +0.3539   0.0018!  +0.4550  +0.5343  -0.0010!  +0.4578  +0.5419
+  NaiveCellLineMeanPredictor      0.3666   0.0674   +0.2991  +0.3294   0.0746   +0.2920  +0.3672   0.0515   +0.3150  +0.3781
+  NaiveDrugMeanPredictor             nan      nan         —        —      nan         —        —      nan         —        —
+  NaiveMeanEffectsPredictor       0.3666   0.0779   +0.2887  +0.3189   0.1048   +0.2618  +0.3370   0.0688   +0.2977  +0.3608
+  NaiveTissueDrugMeanPredictor    0.2540   0.2289   +0.0251  +0.0895   0.1722   +0.0818  +0.1399   0.2259   +0.0281  +0.0919
+  RandomForest                    0.3933   0.2208   +0.1725  +0.2741   0.0296!  +0.3637  +0.4203   0.0358!  +0.3575  +0.4191
+
+--- cell_r  (높을수록 좋다) ---
+  model                           within      CCLE    Δfull   Δmatch     GDSC1    Δfull   Δmatch     GDSC2    Δfull   Δmatch
+  GradientBoosting                0.7786   0.6715   +0.1071  +0.1500   0.1963!  +0.5822  +0.5359   0.3153!  +0.4633  +0.4235
+  MultiViewLightGBM               0.7832   0.6628   +0.1203  +0.1717   0.1810!  +0.6022  +0.5550   0.2853!  +0.4978  +0.4596
+  MultiViewXGBoost                0.8148   0.5741   +0.2407  +0.2823   0.1928!  +0.6220  +0.5823   0.2872!  +0.5276  +0.5020
+  NaiveCellLineMeanPredictor         nan      nan         —        —      nan         —        —      nan         —        —
+  NaiveDrugMeanPredictor          0.7815   0.4537   +0.3278  +0.3725   0.2187   +0.5629  +0.5148   0.2737   +0.5078  +0.4668
+  NaiveMeanEffectsPredictor       0.7815   0.4537   +0.3278  +0.3725   0.2187   +0.5629  +0.5148   0.2737   +0.5078  +0.4668
+  NaiveTissueDrugMeanPredictor    0.7943   0.4550   +0.3394  +0.3783   0.2163   +0.5780  +0.5349   0.2804   +0.5140  +0.4803
+  RandomForest                    0.8071   0.5710   +0.2361  +0.2781   0.2126!  +0.5945  +0.5519   0.2943!  +0.5127  +0.4828
+
+  CCLE: floor rmse 0.1638 · 최고 GradientBoosting 0.1464 → floor 아래
+      (n=5613, 약물 24, 세포주 503)
+  GDSC1: floor rmse 0.2033 · 최고 NaiveDrugMeanPredictor 0.2012 → floor 아래
+      (n=275732, 약물 378, 세포주 970)
+  GDSC2: floor rmse 0.1578 · 최고 NaiveDrugMeanPredictor 0.1517 → floor 아래
+      (n=202559, 약물 287, 세포주 969)
+
+fold 수와 floor 존재 확인 — 이상 없음.
+
+읽는 순서: ① cross-study 절대 점수가 floor 아래인가  ② Δmatch 가 모델 간
+다른가 (덜 떨어지는 모델이 진짜 주장거리다)  ③ CCLE 는 약물 24개라 참고용.
+
+published: $DRP_ROOT/control-jobd/results/crossstudy_CTRPv2_LPO.md
+
+# end   : 2026-11-28T03:23:00+09:00
+# rc    : 0  (55s)

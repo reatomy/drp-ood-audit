@@ -1,0 +1,34 @@
+# job   : gate-06-prism-lpo-gate
+# script: 21_gate.py
+# args  : --stepc-dir results/stepc_GDSC2_PRISM_LPO --train-data data/processed/GDSC2_PRISM --mode LPO --publish
+# host  : analysis-server
+# start : 2026-11-30T18:55:32+09:00
+
+입력     : GDSC2_PRISM · 약물 1377 · 라벨 sd 1.0015
+seed     : 30개 · split LPO scaffold=False
+
+==============================================================================
+조건부 f_theta — GDSC2_PRISM / LPO / 30 seed
+==============================================================================
+  tau 는 보정 절반(약물 단위 분할)에서 선택 · 평가는 반대 절반
+  선택된 분위 중앙값 0.50 · f_theta 를 켠 비율 50.0%
+
+                   RMSE     floor 대비
+  floor          0.6385      +0.0000
+  ungated        0.5717      -0.0668
+  gated          0.5828      -0.0557
+
+  게이트 − 무조건: +0.0111  (게이트가 못하다)
+  seed 별 게이트 우세: 0/30
+
+  무조건 − floor (같은 평가 행): -0.0668  — 게이트 이득이 행 부분집합 효과인지 가리는 대조군
+
+  유의성은 08_paired_bootstrap.py 가 판정한다 (약물 cluster bootstrap):
+    08_paired_bootstrap.py $DRP_ROOT/results/gate_GDSC2_PRISM_LPO_gate_vs_floor --mode LPO
+    08_paired_bootstrap.py $DRP_ROOT/results/gate_GDSC2_PRISM_LPO_gate_vs_ungated --mode LPO
+    08_paired_bootstrap.py $DRP_ROOT/results/gate_GDSC2_PRISM_LPO_ungated_vs_floor --mode LPO
+
+published: $DRP_ROOT/control-jobd/results/gate_GDSC2_PRISM_LPO.md
+
+# end   : 2026-11-30T18:55:55+09:00
+# rc    : 0  (23s)

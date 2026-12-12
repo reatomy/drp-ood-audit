@@ -1,0 +1,765 @@
+# job   : prism-07-stepc-merged-30seed
+# script: 07_multiseed_stepc.sh
+# args  : GDSC2_PRISM LDO 30 --scaffold-ldo
+# host  : analysis-server
+# start : 2026-11-26T16:30:05+09:00
+
+dataset : GDSC2_PRISM
+mode    : LDO
+seeds   : 0..29
+extra   : --scaffold-ldo
+tag     : (없음)
+out     : $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO
+--- 입력 manifest ---
+{
+  "out_name": "GDSC2_PRISM",
+  "label": "AUC",
+  "label_norm": "zscore",
+  "drug_features": "morgan2048",
+  "gene_list": "landmark_genes_reduced",
+  "n_pairs": 554588,
+  "n_cells": 954,
+  "n_drugs": 1377,
+  "cell_dim": 270,
+  "drug_dim": 2048,
+  "smiles_coverage": "1377/1377",
+  "smiles_comma_cleaned": 635,
+  "per_dataset": {
+    "GDSC2": {
+      "pairs": 199791,
+      "drugs": 247,
+      "cells": 941
+    },
+    "PRISM": {
+      "pairs": 354797,
+      "drugs": 1130,
+      "cells": 350
+    }
+  },
+  "drugs_dropped_as_duplicate": 106,
+  "drugs_dropped_no_smiles": 40
+}
+### seed 0 — 이미 있음, 건너뜀
+### seed 1 — 이미 있음, 건너뜀
+### seed 2 — 이미 있음, 건너뜀
+### seed 3 — 이미 있음, 건너뜀
+### seed 4 — 이미 있음, 건너뜀
+### seed 5 — 이미 있음, 건너뜀
+### seed 6 — 이미 있음, 건너뜀
+### seed 7 — 이미 있음, 건너뜀
+### seed 8 — 이미 있음, 건너뜀
+### seed 9 — 이미 있음, 건너뜀
+### seed 10 / 29  [16:30:05]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=403,845 val=48,309 test=102,434
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9711 per_drug_r=0.3125 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 27 (best 2)
+
+==========================================================================
+LDO test results   (best epoch 2, 15s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9711           0.9680 +   0.0031
+mae                              0.7327           0.7300 +   0.0027
+per_drug_pearson                 0.3125           0.3117 -   0.0008
+per_drug_spearman                0.2918           0.2933 +   0.0015
+per_cell_pearson                    nan           0.1145 -      nan
+per_cell_spearman                   nan           0.0775 -      nan
+pooled_pearson                   0.2017           0.2155 +   0.0137
+
+interaction magnitude ||f_theta|| (test): 0.1026
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed10.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed10.npz  (102,434 test rows)
+### seed 11 / 29  [16:30:26]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=380,072 val=52,826 test=121,690
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.8836 per_drug_r=0.2881 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 30 (best 5)
+
+==========================================================================
+LDO test results   (best epoch 5, 15s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.8836           0.8857 -   0.0021
+mae                              0.6754           0.6776 -   0.0022
+per_drug_pearson                 0.2881           0.2766 -   0.0114
+per_drug_spearman                0.2687           0.2644 -   0.0042
+per_cell_pearson                    nan           0.1009 -      nan
+per_cell_spearman                   nan           0.0597 -      nan
+pooled_pearson                   0.1836           0.1967 +   0.0131
+
+interaction magnitude ||f_theta|| (test): 0.1709
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed11.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed11.npz  (121,690 test rows)
+### seed 12 / 29  [16:30:48]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=382,389 val=51,785 test=120,414
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9591 per_drug_r=0.3056 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 27 (best 2)
+
+==========================================================================
+LDO test results   (best epoch 2, 13s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9591           0.9555 +   0.0036
+mae                              0.7288           0.7278 +   0.0011
+per_drug_pearson                 0.3056           0.3085 +   0.0029
+per_drug_spearman                0.2844           0.2864 +   0.0020
+per_cell_pearson                    nan           0.0793 -      nan
+per_cell_spearman                   nan           0.0351 -      nan
+pooled_pearson                   0.1926           0.2092 +   0.0166
+
+interaction magnitude ||f_theta|| (test): 0.0973
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed12.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed12.npz  (120,414 test rows)
+### seed 13 / 29  [16:31:07]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=395,202 val=56,453 test=102,933
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9667 per_drug_r=0.2978 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 27 (best 2)
+
+==========================================================================
+LDO test results   (best epoch 2, 15s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9667           0.9650 +   0.0017
+mae                              0.7334           0.7297 +   0.0036
+per_drug_pearson                 0.2978           0.3060 +   0.0081
+per_drug_spearman                0.2774           0.2884 +   0.0111
+per_cell_pearson                    nan           0.0630 -      nan
+per_cell_spearman                   nan           0.0479 -      nan
+pooled_pearson                   0.1829           0.1899 +   0.0070
+
+interaction magnitude ||f_theta|| (test): 0.1008
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed13.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed13.npz  (102,933 test rows)
+### seed 14 / 29  [16:31:28]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=404,140 val=56,834 test=93,614
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9963 per_drug_r=0.3008 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 27 (best 2)
+
+==========================================================================
+LDO test results   (best epoch 2, 15s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9963           0.9930 +   0.0033
+mae                              0.7598           0.7554 +   0.0044
+per_drug_pearson                 0.3008           0.3074 +   0.0066
+per_drug_spearman                0.2812           0.2889 +   0.0077
+per_cell_pearson                    nan           0.1000 -      nan
+per_cell_spearman                   nan           0.0727 -      nan
+pooled_pearson                   0.1767           0.1939 +   0.0172
+
+interaction magnitude ||f_theta|| (test): 0.1079
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed14.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed14.npz  (93,614 test rows)
+### seed 15 / 29  [16:31:50]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=397,316 val=53,880 test=103,392
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9801 per_drug_r=0.2958 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 35 (best 10)
+
+==========================================================================
+LDO test results   (best epoch 10, 17s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9801           0.9889 -   0.0088
+mae                              0.7486           0.7559 -   0.0072
+per_drug_pearson                 0.2958           0.2682 -   0.0276
+per_drug_spearman                0.2794           0.2654 -   0.0140
+per_cell_pearson                    nan           0.0610 -      nan
+per_cell_spearman                   nan           0.0539 -      nan
+pooled_pearson                   0.1998           0.1901 -   0.0097
+
+interaction magnitude ||f_theta|| (test): 0.2509
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed15.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed15.npz  (103,392 test rows)
+### seed 16 / 29  [16:32:14]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=400,372 val=53,901 test=100,315
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9290 per_drug_r=0.2777 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 30 (best 5)
+
+==========================================================================
+LDO test results   (best epoch 5, 16s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9290           0.9257 +   0.0033
+mae                              0.7112           0.7097 +   0.0015
+per_drug_pearson                 0.2777           0.2712 -   0.0065
+per_drug_spearman                0.2576           0.2562 -   0.0015
+per_cell_pearson                    nan           0.0837 -      nan
+per_cell_spearman                   nan           0.0435 -      nan
+pooled_pearson                   0.1526           0.1810 +   0.0284
+
+interaction magnitude ||f_theta|| (test): 0.1731
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed16.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed16.npz  (100,315 test rows)
+### seed 17 / 29  [16:32:36]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=378,835 val=51,004 test=124,749
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=1.1010 per_drug_r=0.3027 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 28 (best 3)
+
+==========================================================================
+LDO test results   (best epoch 3, 15s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             1.1010           1.1024 -   0.0013
+mae                              0.7943           0.7948 -   0.0006
+per_drug_pearson                 0.3027           0.2873 -   0.0154
+per_drug_spearman                0.2805           0.2680 -   0.0125
+per_cell_pearson                    nan           0.0696 -      nan
+per_cell_spearman                   nan           0.0592 -      nan
+pooled_pearson                   0.1782           0.1817 +   0.0035
+
+interaction magnitude ||f_theta|| (test): 0.1633
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed17.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed17.npz  (124,749 test rows)
+### seed 18 / 29  [16:32:57]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=370,502 val=64,256 test=119,830
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9799 per_drug_r=0.2959 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 30 (best 5)
+
+==========================================================================
+LDO test results   (best epoch 5, 17s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9799           0.9812 -   0.0014
+mae                              0.7481           0.7484 -   0.0003
+per_drug_pearson                 0.2959           0.2879 -   0.0080
+per_drug_spearman                0.2792           0.2721 -   0.0070
+per_cell_pearson                    nan           0.0690 -      nan
+per_cell_spearman                   nan           0.0514 -      nan
+pooled_pearson                   0.1735           0.1779 +   0.0044
+
+interaction magnitude ||f_theta|| (test): 0.1561
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed18.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed18.npz  (119,830 test rows)
+### seed 19 / 29  [16:33:20]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=373,225 val=65,250 test=116,113
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=1.0288 per_drug_r=0.2935 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 28 (best 3)
+
+==========================================================================
+LDO test results   (best epoch 3, 14s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             1.0288           1.0248 +   0.0040
+mae                              0.7737           0.7720 +   0.0017
+per_drug_pearson                 0.2935           0.2961 +   0.0026
+per_drug_spearman                0.2792           0.2812 +   0.0020
+per_cell_pearson                    nan           0.0931 -      nan
+per_cell_spearman                   nan           0.0609 -      nan
+pooled_pearson                   0.1760           0.1986 +   0.0225
+
+interaction magnitude ||f_theta|| (test): 0.1410
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed19.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed19.npz  (116,113 test rows)
+### seed 20 / 29  [16:33:41]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=382,844 val=46,266 test=125,478
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9030 per_drug_r=0.2964 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 28 (best 3)
+
+==========================================================================
+LDO test results   (best epoch 3, 15s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9030           0.8959 +   0.0071
+mae                              0.6942           0.6897 +   0.0044
+per_drug_pearson                 0.2964           0.2952 -   0.0011
+per_drug_spearman                0.2779           0.2765 -   0.0013
+per_cell_pearson                    nan           0.1246 -      nan
+per_cell_spearman                   nan           0.0819 -      nan
+pooled_pearson                   0.1959           0.2297 +   0.0338
+
+interaction magnitude ||f_theta|| (test): 0.1376
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed20.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed20.npz  (125,478 test rows)
+### seed 21 / 29  [16:34:03]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=402,839 val=48,566 test=103,183
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9781 per_drug_r=0.3087 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 29 (best 4)
+
+==========================================================================
+LDO test results   (best epoch 4, 16s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9781           0.9746 +   0.0035
+mae                              0.7378           0.7375 +   0.0003
+per_drug_pearson                 0.3087           0.2998 -   0.0088
+per_drug_spearman                0.2911           0.2866 -   0.0045
+per_cell_pearson                    nan           0.1165 -      nan
+per_cell_spearman                   nan           0.0774 -      nan
+pooled_pearson                   0.2122           0.2288 +   0.0165
+
+interaction magnitude ||f_theta|| (test): 0.1765
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed21.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed21.npz  (103,183 test rows)
+### seed 22 / 29  [16:34:26]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=396,507 val=47,174 test=110,907
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=1.0692 per_drug_r=0.3013 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 29 (best 4)
+
+==========================================================================
+LDO test results   (best epoch 4, 14s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             1.0692           1.0664 +   0.0027
+mae                              0.7683           0.7652 +   0.0031
+per_drug_pearson                 0.3013           0.2965 -   0.0047
+per_drug_spearman                0.2820           0.2811 -   0.0010
+per_cell_pearson                    nan           0.0830 -      nan
+per_cell_spearman                   nan           0.0603 -      nan
+pooled_pearson                   0.1814           0.1931 +   0.0117
+
+interaction magnitude ||f_theta|| (test): 0.1483
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed22.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed22.npz  (110,907 test rows)
+### seed 23 / 29  [16:34:46]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=391,506 val=50,908 test=112,174
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=1.0123 per_drug_r=0.2902 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 27 (best 2)
+
+==========================================================================
+LDO test results   (best epoch 2, 15s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             1.0123           1.0112 +   0.0011
+mae                              0.7493           0.7480 +   0.0013
+per_drug_pearson                 0.2902           0.2909 +   0.0007
+per_drug_spearman                0.2736           0.2730 -   0.0006
+per_cell_pearson                    nan           0.0549 -      nan
+per_cell_spearman                   nan           0.0413 -      nan
+pooled_pearson                   0.1800           0.1863 +   0.0063
+
+interaction magnitude ||f_theta|| (test): 0.0887
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed23.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed23.npz  (112,174 test rows)
+### seed 24 / 29  [16:35:07]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=382,658 val=54,460 test=117,470
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9831 per_drug_r=0.3066 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 27 (best 2)
+
+==========================================================================
+LDO test results   (best epoch 2, 15s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9831           0.9801 +   0.0030
+mae                              0.7528           0.7509 +   0.0018
+per_drug_pearson                 0.3066           0.3080 +   0.0014
+per_drug_spearman                0.2855           0.2871 +   0.0016
+per_cell_pearson                    nan           0.0828 -      nan
+per_cell_spearman                   nan           0.0732 -      nan
+pooled_pearson                   0.1930           0.2075 +   0.0145
+
+interaction magnitude ||f_theta|| (test): 0.0977
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed24.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed24.npz  (117,470 test rows)
+### seed 25 / 29  [16:35:29]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=375,945 val=50,613 test=128,030
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9856 per_drug_r=0.2974 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 28 (best 3)
+
+==========================================================================
+LDO test results   (best epoch 3, 15s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9856           0.9818 +   0.0038
+mae                              0.7452           0.7454 -   0.0002
+per_drug_pearson                 0.2974           0.3038 +   0.0064
+per_drug_spearman                0.2758           0.2831 +   0.0073
+per_cell_pearson                    nan           0.1070 -      nan
+per_cell_spearman                   nan           0.0680 -      nan
+pooled_pearson                   0.1746           0.1995 +   0.0249
+
+interaction magnitude ||f_theta|| (test): 0.1424
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed25.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed25.npz  (128,030 test rows)
+### seed 26 / 29  [16:35:50]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=406,034 val=57,153 test=91,401
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9067 per_drug_r=0.2978 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 28 (best 3)
+
+==========================================================================
+LDO test results   (best epoch 3, 14s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9067           0.8983 +   0.0084
+mae                              0.6985           0.6920 +   0.0065
+per_drug_pearson                 0.2978           0.3073 +   0.0095
+per_drug_spearman                0.2767           0.2882 +   0.0115
+per_cell_pearson                    nan           0.1698 -      nan
+per_cell_spearman                   nan           0.1105 -      nan
+pooled_pearson                   0.1555           0.2033 +   0.0479
+
+interaction magnitude ||f_theta|| (test): 0.1258
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed26.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed26.npz  (91,401 test rows)
+### seed 27 / 29  [16:36:11]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=405,634 val=52,772 test=96,182
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=1.0813 per_drug_r=0.3041 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 28 (best 3)
+
+==========================================================================
+LDO test results   (best epoch 3, 15s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             1.0813           1.0790 +   0.0024
+mae                              0.7887           0.7849 +   0.0037
+per_drug_pearson                 0.3041           0.2951 -   0.0090
+per_drug_spearman                0.2805           0.2761 -   0.0044
+per_cell_pearson                    nan           0.0748 -      nan
+per_cell_spearman                   nan           0.0643 -      nan
+pooled_pearson                   0.1823           0.1872 +   0.0048
+
+interaction magnitude ||f_theta|| (test): 0.1376
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed27.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed27.npz  (96,182 test rows)
+### seed 28 / 29  [16:36:33]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=409,016 val=46,773 test=98,799
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=0.9273 per_drug_r=0.3118 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 26 (best 1)
+
+==========================================================================
+LDO test results   (best epoch 1, 13s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             0.9273           0.9301 -   0.0028
+mae                              0.6936           0.6957 -   0.0022
+per_drug_pearson                 0.3118           0.3041 -   0.0076
+per_drug_spearman                0.2873           0.2824 -   0.0049
+per_cell_pearson                    nan          -0.0001 -      nan
+per_cell_spearman                   nan           0.0076 -      nan
+pooled_pearson                   0.2121           0.2013 -   0.0107
+
+interaction magnitude ||f_theta|| (test): 0.0872
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed28.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed28.npz  (98,799 test rows)
+### seed 29 / 29  [16:36:52]
+[gpu] NVIDIA RTX PRO 5000 Blackwell  cap=(12, 0)  bf16=True
+[data] 554,588 pairs | 954 cell lines x 1,377 drugs | cell_dim=270 drug_dim=2048
+[split] 1045 scaffolds over 1377 drugs
+[split] LDO: train=379,871 val=44,683 test=130,034
+[offset] test rows whose cell line was seen in train: 100.0% | drug seen:  0.0%
+[naive ] TEST rmse=1.0415 per_drug_r=0.2957 per_cell_r=nan   <-- the floor to beat
+[model] 1,653,021 trainable parameters, precision=bf16
+  early stop at epoch 28 (best 3)
+
+==========================================================================
+LDO test results   (best epoch 3, 13s)
+==========================================================================
+metric                      naive floor  mean-effects+NN      delta
+rmse                             1.0415           1.0482 -   0.0067
+mae                              0.7542           0.7571 -   0.0029
+per_drug_pearson                 0.2957           0.2889 -   0.0068
+per_drug_spearman                0.2742           0.2688 -   0.0054
+per_cell_pearson                    nan           0.0190 -      nan
+per_cell_spearman                   nan           0.0001 -      nan
+pooled_pearson                   0.1882           0.1627 -   0.0255
+
+interaction magnitude ||f_theta|| (test): 0.1300
+
+This is one seed on one split. Before claiming anything: repeat over >=10 seeds,
+compare against the tuned LightGBM from 02_baselines.sh, and test significance
+with a paired bootstrap. Small gaps are not wins (DrEval, IMPROVE).
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/meanfx_LDO_seed29.json
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/preds_LDO_seed29.npz  (130,034 test rows)
+
+완료 30/30 seed (실패 0)
+
+########## paired bootstrap ##########
+30 seed(s) for LDO: 0, 1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 3, 4, 5, 6, 7, 8, 9
+
+--- seed 0  (106,521 test rows) ---
+  RMSE    naive 0.9194 -> model 0.9128   Δ -0.0066  95% CI [-0.0072, -0.0061]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2839 -> model 0.2902   Δ +0.0064  95% CI [+0.0005, +0.0127]  P(better)=0.98  유의하게 우세
+--- seed 1  (103,614 test rows) ---
+  RMSE    naive 0.9065 -> model 0.9052   Δ -0.0012  95% CI [-0.0017, -0.0008]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2997 -> model 0.3005   Δ +0.0008  95% CI [-0.0043, +0.0059]  P(better)=0.61  불명확
+--- seed 10  (102,434 test rows) ---
+  RMSE    naive 0.9711 -> model 0.9680   Δ -0.0031  95% CI [-0.0038, -0.0025]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3125 -> model 0.3117   Δ -0.0008  95% CI [-0.0099, +0.0089]  P(better)=0.41  불명확
+--- seed 11  (121,690 test rows) ---
+  RMSE    naive 0.8836 -> model 0.8857   Δ +0.0021  95% CI [+0.0009, +0.0032]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2881 -> model 0.2766   Δ -0.0114  95% CI [-0.0222, -0.0001]  P(better)=0.02  유의하게 열세
+--- seed 12  (120,414 test rows) ---
+  RMSE    naive 0.9591 -> model 0.9555   Δ -0.0036  95% CI [-0.0042, -0.0029]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3056 -> model 0.3085   Δ +0.0030  95% CI [-0.0044, +0.0115]  P(better)=0.77  불명확
+--- seed 13  (102,933 test rows) ---
+  RMSE    naive 0.9667 -> model 0.9650   Δ -0.0017  95% CI [-0.0024, -0.0010]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2978 -> model 0.3060   Δ +0.0081  95% CI [-0.0011, +0.0180]  P(better)=0.95  불명확
+--- seed 14  (93,614 test rows) ---
+  RMSE    naive 0.9963 -> model 0.9930   Δ -0.0033  95% CI [-0.0041, -0.0025]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3008 -> model 0.3074   Δ +0.0066  95% CI [-0.0027, +0.0177]  P(better)=0.91  불명확
+--- seed 15  (103,392 test rows) ---
+  RMSE    naive 0.9801 -> model 0.9889   Δ +0.0088  95% CI [+0.0067, +0.0109]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2958 -> model 0.2682   Δ -0.0277  95% CI [-0.0442, -0.0103]  P(better)=0.00  유의하게 열세
+--- seed 16  (100,315 test rows) ---
+  RMSE    naive 0.9290 -> model 0.9257   Δ -0.0033  95% CI [-0.0045, -0.0020]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2777 -> model 0.2712   Δ -0.0068  95% CI [-0.0197, +0.0071]  P(better)=0.15  불명확
+--- seed 17  (124,749 test rows) ---
+  RMSE    naive 1.1010 -> model 1.1024   Δ +0.0014  95% CI [+0.0003, +0.0024]  P(better)=0.01  유의하게 열세
+  drug_r  naive 0.3027 -> model 0.2873   Δ -0.0156  95% CI [-0.0269, -0.0032]  P(better)=0.01  유의하게 열세
+--- seed 18  (119,830 test rows) ---
+  RMSE    naive 0.9799 -> model 0.9812   Δ +0.0014  95% CI [+0.0003, +0.0024]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2959 -> model 0.2879   Δ -0.0077  95% CI [-0.0187, +0.0039]  P(better)=0.09  불명확
+--- seed 19  (116,113 test rows) ---
+  RMSE    naive 1.0288 -> model 1.0248   Δ -0.0040  95% CI [-0.0051, -0.0030]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2935 -> model 0.2961   Δ +0.0026  95% CI [-0.0082, +0.0140]  P(better)=0.67  불명확
+--- seed 2  (114,779 test rows) ---
+  RMSE    naive 1.0636 -> model 1.0647   Δ +0.0011  95% CI [+0.0005, +0.0017]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3005 -> model 0.2986   Δ -0.0019  95% CI [-0.0066, +0.0029]  P(better)=0.22  불명확
+--- seed 20  (125,478 test rows) ---
+  RMSE    naive 0.9030 -> model 0.8959   Δ -0.0071  95% CI [-0.0081, -0.0062]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2964 -> model 0.2952   Δ -0.0010  95% CI [-0.0114, +0.0099]  P(better)=0.43  불명확
+--- seed 21  (103,183 test rows) ---
+  RMSE    naive 0.9781 -> model 0.9746   Δ -0.0035  95% CI [-0.0049, -0.0021]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3087 -> model 0.2998   Δ -0.0089  95% CI [-0.0227, +0.0048]  P(better)=0.10  불명확
+--- seed 22  (110,907 test rows) ---
+  RMSE    naive 1.0692 -> model 1.0664   Δ -0.0028  95% CI [-0.0038, -0.0018]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3013 -> model 0.2965   Δ -0.0049  95% CI [-0.0172, +0.0067]  P(better)=0.21  불명확
+--- seed 23  (112,174 test rows) ---
+  RMSE    naive 1.0123 -> model 1.0112   Δ -0.0011  95% CI [-0.0018, -0.0005]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2902 -> model 0.2909   Δ +0.0006  95% CI [-0.0062, +0.0083]  P(better)=0.56  불명확
+--- seed 24  (117,470 test rows) ---
+  RMSE    naive 0.9831 -> model 0.9801   Δ -0.0030  95% CI [-0.0036, -0.0024]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3066 -> model 0.3080   Δ +0.0014  95% CI [-0.0071, +0.0104]  P(better)=0.62  불명확
+--- seed 25  (128,030 test rows) ---
+  RMSE    naive 0.9856 -> model 0.9818   Δ -0.0038  95% CI [-0.0047, -0.0029]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2974 -> model 0.3038   Δ +0.0064  95% CI [-0.0015, +0.0149]  P(better)=0.94  불명확
+--- seed 26  (91,401 test rows) ---
+  RMSE    naive 0.9067 -> model 0.8983   Δ -0.0084  95% CI [-0.0094, -0.0074]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2978 -> model 0.3073   Δ +0.0096  95% CI [-0.0031, +0.0233]  P(better)=0.93  불명확
+--- seed 27  (96,182 test rows) ---
+  RMSE    naive 1.0813 -> model 1.0790   Δ -0.0024  95% CI [-0.0033, -0.0014]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3041 -> model 0.2951   Δ -0.0088  95% CI [-0.0218, +0.0043]  P(better)=0.10  불명확
+--- seed 28  (98,799 test rows) ---
+  RMSE    naive 0.9273 -> model 0.9301   Δ +0.0028  95% CI [+0.0021, +0.0035]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.3118 -> model 0.3041   Δ -0.0076  95% CI [-0.0149, +0.0001]  P(better)=0.03  불명확
+--- seed 29  (130,034 test rows) ---
+  RMSE    naive 1.0415 -> model 1.0482   Δ +0.0067  95% CI [+0.0059, +0.0076]  P(better)=0.00  유의하게 열세
+  drug_r  naive 0.2957 -> model 0.2889   Δ -0.0067  95% CI [-0.0169, +0.0034]  P(better)=0.10  불명확
+--- seed 3  (101,502 test rows) ---
+  RMSE    naive 0.9529 -> model 0.9510   Δ -0.0020  95% CI [-0.0028, -0.0011]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3035 -> model 0.3096   Δ +0.0061  95% CI [-0.0039, +0.0178]  P(better)=0.86  불명확
+--- seed 4  (106,077 test rows) ---
+  RMSE    naive 0.9500 -> model 0.9518   Δ +0.0018  95% CI [-0.0001, +0.0037]  P(better)=0.03  불명확
+  drug_r  naive 0.2965 -> model 0.2808   Δ -0.0159  95% CI [-0.0333, +0.0001]  P(better)=0.03  불명확
+--- seed 5  (109,665 test rows) ---
+  RMSE    naive 1.0371 -> model 1.0360   Δ -0.0012  95% CI [-0.0021, -0.0004]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.2915 -> model 0.2984   Δ +0.0069  95% CI [-0.0037, +0.0178]  P(better)=0.90  불명확
+--- seed 6  (127,302 test rows) ---
+  RMSE    naive 0.9330 -> model 0.9324   Δ -0.0006  95% CI [-0.0017, +0.0004]  P(better)=0.89  불명확
+  drug_r  naive 0.2911 -> model 0.2753   Δ -0.0158  95% CI [-0.0255, -0.0058]  P(better)=0.00  유의하게 열세
+--- seed 7  (122,018 test rows) ---
+  RMSE    naive 0.9698 -> model 0.9692   Δ -0.0006  95% CI [-0.0012, +0.0001]  P(better)=0.94  불명확
+  drug_r  naive 0.2875 -> model 0.2933   Δ +0.0058  95% CI [-0.0015, +0.0136]  P(better)=0.95  불명확
+--- seed 8  (102,079 test rows) ---
+  RMSE    naive 1.0442 -> model 1.0430   Δ -0.0012  95% CI [-0.0017, -0.0007]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3090 -> model 0.3117   Δ +0.0027  95% CI [-0.0018, +0.0070]  P(better)=0.89  불명확
+--- seed 9  (102,626 test rows) ---
+  RMSE    naive 0.9584 -> model 0.9573   Δ -0.0012  95% CI [-0.0018, -0.0005]  P(better)=1.00  유의하게 우세
+  drug_r  naive 0.3083 -> model 0.3099   Δ +0.0017  95% CI [-0.0046, +0.0087]  P(better)=0.68  불명확
+
+==============================================================================
+LDO — 30개 seed 종합 (각 seed는 다른 split + 다른 초기화)
+==============================================================================
+  RMSE     Δ 평균 -0.0013  (seed 간 표준편차 0.0036)  모델 우세 22/30 seed  · 1-표본 t 검정 p=0.055
+  drug_r   Δ 평균 -0.0024  (seed 간 표준편차 0.0089)  모델 우세 15/30 seed  · 1-표본 t 검정 p=0.145
+
+  seed 내 bootstrap에서 유의: RMSE 20/30 · drug_r 1/30
+
+  판정: 징후 있으나 불충분 — 22/30 seed 에서 우세하지만 seed 간 검정이 유의하지 않다 (t p=0.055, 부호검정 p=0.016). 우위를 주장하지 말 것.
+  (근거: 우세 22/30 · t p=0.055 · 부호검정 p=0.016 · seed 내 유의 20/30)
+
+wrote $DRP_ROOT/results/stepc_GDSC2_PRISM_LDO/bootstrap_LDO.json
+
+published: control/results/stepc_GDSC2_PRISM_LDO.md
+
+# end   : 2026-11-26T17:01:16+09:00
+# rc    : 0  (1871s)

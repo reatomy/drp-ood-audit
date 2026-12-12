@@ -1,0 +1,83 @@
+### xs_20261127_1425 -> CCLE (CTRPv2_to_CCLE)  16:14:47
+
+===== CTRPv2 LPO -> CCLE  (results/xs_20261127_1425) =====
+rows/fold 4,675–5,054 (mean 4,755; union 10,622) · 약물 24 · 세포주 474 · fold 7 · bootstrap 2000
+local floor 0.1132  (OOF seed 5개: 0.1131–0.1134, sd 0.00011) · transferred floor 0.1656
+  model                             RMSE        Δ     rel    rows 95% CI (rel)   drugs 95% CI (rel)  folds<0  t p
+  GradientBoosting                0.1462  +0.0330  +29.2%  [ +26.8,  +31.4]%  [ +19.8,  +43.2]%  0/7  1.95e-07 *best
+  MultiViewLightGBM               0.1492  +0.0360  +31.8%  [ +29.4,  +34.3]%  [ +20.2,  +48.4]%  0/7  4.85e-06
+  RandomForest                    0.1511  +0.0379  +33.5%  [ +30.8,  +36.2]%  [ +24.0,  +48.1]%  0/7  8.38e-09
+  MultiViewXGBoost                0.1529  +0.0397  +35.0%  [ +32.3,  +37.9]%  [ +22.3,  +52.7]%  0/7  3.28e-07
+  NaiveTissueDrugMeanPredictor    0.1588  +0.0456  +40.3%  [ +37.2,  +43.3]%  [ +23.5,  +63.2]%  0/7  3.54e-11
+  NaiveDrugMeanPredictor          0.1597  +0.0465  +41.1%  [ +38.2,  +43.9]%  [ +24.4,  +64.0]%  0/7  4.7e-12
+  NaiveMeanEffectsPredictor       0.1656  +0.0524  +46.3%  [ +43.2,  +49.5]%  [ +30.1,  +68.5]%  0/7  7.29e-13
+  NaiveCellLineMeanPredictor      0.1961  +0.0829  +73.3%  [ +69.0,  +77.5]%  [ +40.6, +116.9]%  0/7  2.14e-11
+
+json -> results/xs_localfloor_boot_20261211/CTRPv2_to_CCLE.json
+### xs_20261127_1425 -> GDSC1 (CTRPv2_to_GDSC1)  16:14:58
+
+===== CTRPv2 LPO -> GDSC1  (results/xs_20261127_1425) =====
+rows/fold 267,979–269,846 (mean 268,321; union 309,868) · 약물 378 · 세포주 943 · fold 7 · bootstrap 2000
+local floor 0.1345  (OOF seed 5개: 0.1345–0.1345, sd 0.00001) · transferred floor 0.2028
+  발현 스케일 불일치 -- 피처 사용 모델은 최고 모델 후보에서 제외 (16 과 같은 규칙)
+  model                             RMSE        Δ     rel    rows 95% CI (rel)   drugs 95% CI (rel)  folds<0  t p
+  NaiveDrugMeanPredictor          0.2010  +0.0665  +49.4%  [ +48.8,  +50.0]%  [ +42.6,  +56.2]%  0/7  3.1e-22 *best
+  NaiveTissueDrugMeanPredictor    0.2015  +0.0669  +49.8%  [ +49.2,  +50.3]%  [ +43.0,  +56.7]%  0/7  7.22e-20
+  NaiveMeanEffectsPredictor       0.2028  +0.0682  +50.7%  [ +50.1,  +51.3]%  [ +44.2,  +57.5]%  0/7  4.05e-21
+  GradientBoosting                0.2083  +0.0738  +54.8%  [ +54.3,  +55.4]%  [ +48.7,  +60.9]%  0/7  3.14e-10
+  NaiveCellLineMeanPredictor      0.2085  +0.0739  +55.0%  [ +54.4,  +55.5]%  [ +48.1,  +62.1]%  0/7  2.18e-19
+  MultiViewLightGBM               0.2136  +0.0790  +58.7%  [ +58.2,  +59.3]%  [ +52.2,  +65.2]%  0/7  5.01e-09
+  MultiViewXGBoost                0.2180  +0.0835  +62.0%  [ +61.5,  +62.6]%  [ +55.6,  +68.4]%  0/7  8e-08
+  RandomForest                    0.2213  +0.0867  +64.5%  [ +63.9,  +65.0]%  [ +57.4,  +71.6]%  0/7  3.58e-12
+
+json -> results/xs_localfloor_boot_20261211/CTRPv2_to_GDSC1.json
+### xs_20261127_1425 -> GDSC2 (CTRPv2_to_GDSC2)  16:19:41
+
+===== CTRPv2 LPO -> GDSC2  (results/xs_20261127_1425) =====
+rows/fold 196,651–197,959 (mean 196,886; union 229,168) · 약물 287 · 세포주 941 · fold 7 · bootstrap 2000
+local floor 0.0998  (OOF seed 5개: 0.0998–0.0998, sd 0.00000) · transferred floor 0.1565
+  발현 스케일 불일치 -- 피처 사용 모델은 최고 모델 후보에서 제외 (16 과 같은 규칙)
+  model                             RMSE        Δ     rel    rows 95% CI (rel)   drugs 95% CI (rel)  folds<0  t p
+  NaiveDrugMeanPredictor          0.1512  +0.0515  +51.6%  [ +50.9,  +52.2]%  [ +44.1,  +59.4]%  0/7  1.83e-18 *best
+  NaiveTissueDrugMeanPredictor    0.1517  +0.0519  +52.0%  [ +51.3,  +52.8]%  [ +44.3,  +60.1]%  0/7  1.78e-16
+  NaiveMeanEffectsPredictor       0.1565  +0.0567  +56.9%  [ +56.1,  +57.6]%  [ +49.3,  +64.9]%  0/7  3.12e-18
+  NaiveCellLineMeanPredictor      0.1569  +0.0571  +57.3%  [ +56.5,  +58.0]%  [ +48.3,  +67.4]%  0/7  1.21e-19
+  GradientBoosting                0.1690  +0.0693  +69.4%  [ +68.6,  +70.2]%  [ +59.8,  +80.1]%  0/7  8.8e-09
+  MultiViewLightGBM               0.1742  +0.0744  +74.6%  [ +73.7,  +75.4]%  [ +63.6,  +85.4]%  0/7  3.85e-07
+  MultiViewXGBoost                0.1809  +0.0811  +81.3%  [ +80.4,  +82.2]%  [ +72.0,  +91.1]%  0/7  9.79e-07
+  RandomForest                    0.1938  +0.0940  +94.2%  [ +93.1,  +95.2]%  [ +82.4, +106.8]%  0/7  4.14e-12
+
+json -> results/xs_localfloor_boot_20261211/CTRPv2_to_GDSC2.json
+### xs_20261203_1845 -> GDSC2 (GDSC1_to_GDSC2)  16:23:05
+
+===== GDSC1 LPO -> GDSC2  (results/xs_20261203_1845) =====
+rows/fold 149,765–150,662 (mean 150,197; union 228,949) · 약물 287 · 세포주 941 · fold 7 · bootstrap 2000
+local floor 0.0971  (OOF seed 5개: 0.0971–0.0971, sd 0.00000) · transferred floor 0.1577
+  model                             RMSE        Δ     rel    rows 95% CI (rel)   drugs 95% CI (rel)  folds<0  t p
+  NaiveDrugMeanPredictor          0.1550  +0.0579  +59.6%  [ +58.9,  +60.4]%  [ +51.8,  +67.6]%  0/7  4.96e-17 *best
+  NaiveTissueDrugMeanPredictor    0.1564  +0.0593  +61.1%  [ +60.3,  +61.9]%  [ +52.9,  +69.0]%  0/7  4.94e-17
+  NaiveMeanEffectsPredictor       0.1577  +0.0606  +62.4%  [ +61.6,  +63.2]%  [ +54.4,  +70.6]%  0/7  3.22e-17
+  NaiveCellLineMeanPredictor      0.1595  +0.0625  +64.3%  [ +63.5,  +65.1]%  [ +55.6,  +73.2]%  0/7  1.12e-17
+  GradientBoosting                0.1661  +0.0690  +71.1%  [ +70.2,  +72.0]%  [ +60.3,  +82.2]%  0/7  1.26e-11
+  MultiViewXGBoost                0.1730  +0.0759  +78.2%  [ +77.3,  +79.1]%  [ +67.3,  +89.6]%  0/7  1.85e-08
+  MultiViewLightGBM               0.1731  +0.0760  +78.3%  [ +77.4,  +79.2]%  [ +66.4,  +90.6]%  0/7  4.6e-11
+  RandomForest                    0.1929  +0.0958  +98.7%  [ +97.6,  +99.8]%  [ +81.3, +116.4]%  0/7  4.1e-12
+
+json -> results/xs_localfloor_boot_20261211/GDSC1_to_GDSC2.json
+### xs_20261128_0325 -> GDSC1 (GDSC2_to_GDSC1)  16:26:20
+
+===== GDSC2 LPO -> GDSC1  (results/xs_20261128_0325) =====
+rows/fold 229,981–231,456 (mean 230,460; union 309,596) · 약물 378 · 세포주 943 · fold 7 · bootstrap 2000
+local floor 0.1334  (OOF seed 5개: 0.1333–0.1334, sd 0.00000) · transferred floor 0.2078
+  model                             RMSE        Δ     rel    rows 95% CI (rel)   drugs 95% CI (rel)  folds<0  t p
+  MultiViewXGBoost                0.2044  +0.0711  +53.3%  [ +52.7,  +53.9]%  [ +45.3,  +61.0]%  0/7  5.02e-11 *best
+  MultiViewLightGBM               0.2047  +0.0713  +53.5%  [ +52.9,  +54.1]%  [ +45.5,  +61.5]%  0/7  1.2e-11
+  GradientBoosting                0.2059  +0.0725  +54.4%  [ +53.8,  +55.0]%  [ +46.4,  +62.5]%  0/7  1.3e-14
+  RandomForest                    0.2066  +0.0733  +54.9%  [ +54.3,  +55.6]%  [ +46.7,  +63.0]%  0/7  1.41e-11
+  NaiveMeanEffectsPredictor       0.2078  +0.0744  +55.8%  [ +55.2,  +56.5]%  [ +46.9,  +64.7]%  0/7  1e-18
+  NaiveDrugMeanPredictor          0.2099  +0.0765  +57.4%  [ +56.7,  +58.1]%  [ +48.6,  +66.2]%  0/7  9.05e-19
+  NaiveTissueDrugMeanPredictor    0.2100  +0.0766  +57.4%  [ +56.8,  +58.1]%  [ +48.6,  +66.2]%  0/7  1.64e-18
+  NaiveCellLineMeanPredictor      0.2117  +0.0783  +58.7%  [ +58.1,  +59.4]%  [ +49.9,  +67.4]%  0/7  2.8e-17
+
+json -> results/xs_localfloor_boot_20261211/GDSC2_to_GDSC1.json
+ALL_DONE rc=0 Fri Dec 11 04:30:55 PM KST 2026

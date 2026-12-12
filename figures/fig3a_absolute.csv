@@ -1,0 +1,4 @@
+direction,quantity,rmse
+GDSC2 → GDSC1,transferred_floor,0.20780113280799198
+GDSC2 → GDSC1,best_transferred_model,0.2044196073977016
+GDSC2 → GDSC1,local_floor,0.1333517295194463
