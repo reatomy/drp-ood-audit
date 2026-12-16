@@ -236,3 +236,13 @@ _4 files, 14,102 bytes (~0.01 MB)_
 | `04_results/results/stepc_GDSC2_LPO.md` | 3,989 |
 | `04_results/results/stepc_TOYv1_LDO.md` | 2,410 |
 
+## Added 2026-12-16
+
+Two read-only collections taken from the analysis server when the manuscript's
+remaining data placeholders were filled. They are the sources for Supplementary
+Table S5 (dataset release files, software versions, gene-list sizes),
+Supplementary Table S7 (per-fold selected hyperparameters) and Supplementary
+Note S1.3 (local-floor fold assignment and per-fold support).
+
+- `artifacts/06_server/results/manuscript_data_items_20261216.md`
+- `artifacts/06_server/results/localfloor_perfold_support_20261216.md`

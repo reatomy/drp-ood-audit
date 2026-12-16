@@ -149,8 +149,10 @@
 06_server/results/boot_vslocal_rerun9_20261211.txt  17905  f1a49fd92ba155786f105874da87368cd473bcbfeed3d25fc5e0f1d511bfade9  f1a49fd92ba155786f105874da87368cd473bcbfeed3d25fc5e0f1d511bfade9  06_server/results/boot_vslocal_rerun9_20261211.txt  T5/S8
 06_server/results/boot_vslocal_rerun9_20261211_part2.txt  14479  0f05c80c59bcc96d9cbc1074473ebdcd8b19a392081acc0f915b8f84d2019127  0f05c80c59bcc96d9cbc1074473ebdcd8b19a392081acc0f915b8f84d2019127  06_server/results/boot_vslocal_rerun9_20261211_part2.txt  T5/S8
 06_server/results/boot_xs_nz_fwd_LPO_20261211.txt  10579  353c6d850c71f6aee024ca2b423c1b1fdf0067b5b8ad608c8c5397646e8537ec  353c6d850c71f6aee024ca2b423c1b1fdf0067b5b8ad608c8c5397646e8537ec  06_server/results/boot_xs_nz_fwd_LPO_20261211.txt  T3/S3
+06_server/results/localfloor_perfold_support_20261216.md  2675  ffe29346b4cba8212322255bde6e9db910c8aacc08b4f3e1ff440db9a79ec345  ffe29346b4cba8212322255bde6e9db910c8aacc08b4f3e1ff440db9a79ec345  06_server/results/localfloor_perfold_support_20261216.md  S1.3 [collected 2026-12-16]
+06_server/results/manuscript_data_items_20261216.md  18789  e29651b1c2f28e8fc9cc9c78e254fe230dcb967b301aaf036fa086427f81bc10  9ca532276c3a62b8ad6ef837effdffa110b483c0d1340e97e65ac23a1981509e  06_server/results/manuscript_data_items_20261216.md  S5/S7/S1.3 [collected 2026-12-16]
 06_server/results/stepc_boot_vslocal_generated.md  2675  2c687ff72d0625cc67d682585e25f9f16eb1b0f889a6a8c2304f04dbd050a99d  2c687ff72d0625cc67d682585e25f9f16eb1b0f889a6a8c2304f04dbd050a99d  06_server/results/stepc_boot_vslocal_generated.md  T5/S8 [bonus]
 06_server/results/xs_localfloor_boot_20261211.txt  7260  8657d18ee227520cd6a5fc57f489f9d2fe7f29ee6e64df84920a710f7ef7fa1a  8657d18ee227520cd6a5fc57f489f9d2fe7f29ee6e64df84920a710f7ef7fa1a  06_server/results/xs_localfloor_boot_20261211.txt  T4
 
-total_files=129  (approved=128 + bonus=1)  total_bytes=9730803
-anonymized_files=102  unchanged_files=27
+total_files=131  (approved=128 + bonus=1 + collected 2026-12-16=2)  total_bytes=9752267
+anonymized_files=103  unchanged_files=28
