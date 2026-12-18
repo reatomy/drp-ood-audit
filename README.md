@@ -1,15 +1,17 @@
-# Target-Study Local Floors Outperform Transferred Predictors in Cancer Cell Line Drug Response Benchmarks
+# Directly Transferred Predictors Add Little Beyond a Target-Study Local Floor in Cancer Cell Line Drug Response Benchmarks
 
-Code for the manuscript *Target-Study Local Floors Outperform Transferred
-Predictors in Cancer Cell Line Drug Response Benchmarks* (submitted to IEEE
-Access). The repository reproduces every table and figure in the paper from
+Code for the manuscript *Directly Transferred Predictors Add Little Beyond a
+Target-Study Local Floor in Cancer Cell Line Drug Response Benchmarks*
+(submitted to IEEE Access). The repository reproduces every table and figure in the paper from
 public data. It contains no new predictive model claim: the paper reports where
 cell-line drug response models fail to beat a mean-effects baseline, and how
 common evaluation choices hide that failure.
 
-> **Status:** pre-release (2026-12-12). Remaining before public release (await
-> author information): author list and ORCID/DOI in `CITATION.cff`, copyright
-> holder in `LICENSE`, Zenodo archive DOI.
+> **Status:** released. `v1.0.0` is archived at Zenodo
+> ([10.5281/zenodo.25380712](https://doi.org/10.5281/zenodo.25380712); the
+> all-versions concept DOI is
+> [10.5281/zenodo.25380711](https://doi.org/10.5281/zenodo.25380711)). The
+> manuscript is under review at IEEE Access.
 
 ## What is here
 
