@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Target-Study Local Floors Outperform Transferred Predictors in Cancer Cell Line Drug Response Benchmarks (analysis code)"
+title: "Transferred Predictors Add Little Beyond a Target-Study Local Floor in Cancer Cell Line Drug Response Benchmarks (analysis code)"
 abstract: >-
   Code to reproduce the tables and figures of the manuscript, which audits
   out-of-distribution and cross-study evaluation of cancer cell line drug
@@ -11,20 +11,35 @@ repository-code: "https://github.com/reatomy/drp-ood-audit"
 license: MIT
 version: "TODO"            # set at release
 date-released: "TODO"      # set at release (YYYY-MM-DD)
-# TODO: author list pending author information
 authors:
-  - family-names: "TODO"
-    given-names: "TODO"
-    # orcid: "https://orcid.org/TODO"
+  - family-names: "Choi"
+    given-names: "Yonghwa"
+    orcid: "https://orcid.org/0000-0001-5709-9898"
+    affiliation: "Department of Computer Science and Engineering, Korea University, Seoul, Republic of Korea"
+  - family-names: "Kang"
+    given-names: "Jaewoo"
+    orcid: "https://orcid.org/0000-0001-6798-9106"
+    affiliation: "Department of Computer Science and Engineering, Korea University, Seoul, Republic of Korea"
+  - family-names: "Park"
+    given-names: "Sungjin"
+    orcid: "https://orcid.org/0000-0003-3663-9220"
+    affiliation: "Institute of Human Behavior and Genetics, Korea University Anam Hospital, Korea University College of Medicine, Seoul, Republic of Korea"
 # TODO: Zenodo archive DOI (assigned at release)
 doi: "TODO"
 preferred-citation:
   type: article
-  title: "Target-Study Local Floors Outperform Transferred Predictors in Cancer Cell Line Drug Response Benchmarks"
+  title: "Transferred Predictors Add Little Beyond a Target-Study Local Floor in Cancer Cell Line Drug Response Benchmarks"
   status: submitted        # submitted to IEEE Access
   journal: "IEEE Access"
   year: 2026
-  # TODO: authors, volume, pages, DOI on acceptance
+  # TODO: volume, pages, DOI on acceptance
   authors:
-    - family-names: "TODO"
-      given-names: "TODO"
+    - family-names: "Choi"
+      given-names: "Yonghwa"
+      orcid: "https://orcid.org/0000-0001-5709-9898"
+    - family-names: "Kang"
+      given-names: "Jaewoo"
+      orcid: "https://orcid.org/0000-0001-6798-9106"
+    - family-names: "Park"
+      given-names: "Sungjin"
+      orcid: "https://orcid.org/0000-0003-3663-9220"

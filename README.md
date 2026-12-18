@@ -104,6 +104,6 @@ python figures/make_figures.py        # needs matplotlib, pandas (numpy)
 
 ## License and citation
 
-Released under the MIT License (see `LICENSE`). A `CITATION.cff` template is
-provided; its author list and DOI are `TODO` pending author information and the
-Zenodo archive.
+Released under the MIT License (see `LICENSE`). `CITATION.cff` carries the
+author list; its `version`, `date-released` and `doi` are filled when the
+Zenodo archive is created at release.
