@@ -1,0 +1,12 @@
+  ok   inner_folds + MeanEffects == 16.local_floor_preds (fold split & fit reused)
+  ok   nested(g=None) reproduces 03.MeanEffects (beta=0)
+  ok   no leakage: a row's own y does not enter its nested prediction
+  ok   constant g: beta==0 and nested == local floor (no injected signal)
+  ok   shuffled g: |beta| small and nested RMSE ~ local floor (tie not forced)
+  ok   positive control: beta >> 0 and nested beats floor (CI rel < 0)
+  ok   raw stage uses 27's exact eval rows/mask (RMSE identical to 27)
+  ok   affine (a,b) == least-squares solution
+  ok   boot_ci_vec: identical model==floor -> CI is 0
+  ok   boot_ci_vec: a worse model has drug-cluster rel CI above 0
+
+self-test: 10/10

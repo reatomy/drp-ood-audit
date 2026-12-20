@@ -28,7 +28,10 @@ its source location (`artifacts/04_results/results/…`,
 `artifacts/06_server/results/…`, `artifacts/06_server/logs/…`); the CPU-only
 reproducibility checks read their inputs from there (see `docs/REPRODUCE.md`).
 
-**Total: 128 files, 9,734,306 bytes (~9.7 MB).** Paths below are relative to
+**Total: 128 files, 9,734,306 bytes (~9.7 MB).** v1.0.1 adds 19 files
+(206,574 bytes) for Table 6 and Supplementary Table S12 — the equal-label
+calibration outputs and the five Table 4 summaries they read; the running total
+is the footer of `artifacts/MANIFEST`. Paths below are relative to
 the DRP workspace root and are reproduced one-for-one under `artifacts/`.
 
 Exact job-to-file correspondence for each row is in `docs/REPRODUCE.md`

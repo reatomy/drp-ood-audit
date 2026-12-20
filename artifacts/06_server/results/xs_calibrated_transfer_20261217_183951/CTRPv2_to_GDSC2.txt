@@ -1,0 +1,45 @@
+===== CTRPv2 LPO -> GDSC2  ($DRP_ROOT/results/xs_20261127_1425) =====
+rows/fold 196,651-197,959 (union 229,168) · 약물 287 (seen 71,076행 / unseen 158,092행) · fold 7 · bootstrap 2000
+local floor RMSE 0.0998  (seen 0.1194 / unseen 0.0942)
+  발현 스케일 불일치 — 피처 사용 모델은 진단용(diagnostic)으로 표시
+  model                          stage        RMSE    rel%    beta     drop    drugs 95% CI rel
+  NaiveDrugMeanPredictor         raw        0.1512  +51.6%     nan     +nan  [ +43.7, +59.4]
+                                 affine     0.1426  +42.9%     nan     +nan  [ +33.7, +52.9]
+                                 drug       0.1038   +4.0%     nan     +nan  [  +3.1,  +4.9]
+                                 drug_cell  0.0998   -0.0%     nan     +nan  [  -0.0,  -0.0]
+                                 nested     0.0998   -0.0%   0.243  +0.0000  [  -0.0,  -0.0] *best
+  NaiveTissueDrugMeanPredictor   raw        0.1517  +52.0%     nan     +nan  [ +43.8, +60.2]
+                                 affine     0.1417  +42.0%     nan     +nan  [ +32.4, +52.1]
+                                 drug       0.1026   +2.8%     nan     +nan  [  +1.8,  +3.8]
+                                 drug_cell  0.0990   -0.8%     nan     +nan  [  -1.4,  -0.2]
+                                 nested     0.0989   -0.9%   0.426  +0.0009  [  -1.4,  -0.5]
+  NaiveMeanEffectsPredictor      raw        0.1565  +56.9%     nan     +nan  [ +49.1, +64.5]
+                                 affine     0.1431  +43.4%     nan     +nan  [ +33.9, +53.7]
+                                 drug       0.1040   +4.3%     nan     +nan  [  +3.8,  +4.8]
+                                 drug_cell  0.0998   -0.0%     nan     +nan  [  -0.0,  +0.0]
+                                 nested     0.0998   -0.0%   0.219  +0.0000  [  -0.0,  +0.0]
+  NaiveCellLineMeanPredictor     raw        0.1569  +57.3%     nan     +nan  [ +48.5, +67.5]
+                                 affine     0.1486  +48.9%     nan     +nan  [ +38.8, +60.7]
+                                 drug       0.1035   +3.7%     nan     +nan  [  +2.9,  +4.4]
+                                 drug_cell  0.0998   -0.0%     nan     +nan  [  -0.0,  +0.0]
+                                 nested     0.0998   -0.0%   0.116  +0.0000  [  -0.0,  +0.0]
+  GradientBoosting               raw        0.1690  +69.4%     nan     +nan  [ +59.1, +80.0]
+                                 affine     0.1413  +41.6%     nan     +nan  [ +31.9, +52.9]
+                                 drug       0.1037   +3.9%     nan     +nan  [  +3.0,  +4.7]
+                                 drug_cell  0.0997   -0.0%     nan     +nan  [  -0.1,  +0.0]
+                                 nested     0.0998   -0.0%   0.226  +0.0000  [  -0.1,  -0.0] !diag
+  MultiViewLightGBM              raw        0.1742  +74.6%     nan     +nan  [ +63.4, +85.6]
+                                 affine     0.1427  +43.0%     nan     +nan  [ +33.1, +54.4]
+                                 drug       0.1037   +4.0%     nan     +nan  [  +3.1,  +4.8]
+                                 drug_cell  0.0997   -0.0%     nan     +nan  [  -0.1,  +0.0]
+                                 nested     0.0998   -0.0%   0.183  +0.0000  [  -0.0,  -0.0] !diag
+  MultiViewXGBoost               raw        0.1809  +81.3%     nan     +nan  [ +71.5, +91.1]
+                                 affine     0.1426  +42.9%     nan     +nan  [ +33.6, +53.7]
+                                 drug       0.1039   +4.1%     nan     +nan  [  +3.3,  +5.0]
+                                 drug_cell  0.0999   +0.1%     nan     +nan  [  +0.1,  +0.1]
+                                 nested     0.0998   +0.0%   0.113  -0.0000  [  -0.0,  +0.0] !diag
+  RandomForest                   raw        0.1938  +94.2%     nan     +nan  [ +82.4,+106.8]
+                                 affine     0.1421  +42.4%     nan     +nan  [ +32.8, +53.4]
+                                 drug       0.1036   +3.8%     nan     +nan  [  +3.0,  +4.7]
+                                 drug_cell  0.0997   -0.1%     nan     +nan  [  -0.2,  -0.0]
+                                 nested     0.0997   -0.1%   0.229  +0.0001  [  -0.1,  -0.0] !diag

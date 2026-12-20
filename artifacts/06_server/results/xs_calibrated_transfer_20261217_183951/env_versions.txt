@@ -1,0 +1,4 @@
+python 3.13.5
+numpy 2.5.4 (server: 2.5.4 — match)
+pandas 2.3.3 (server training env: 3.1.0)
+scipy 1.18.1 (server: 1.18.1 — match)

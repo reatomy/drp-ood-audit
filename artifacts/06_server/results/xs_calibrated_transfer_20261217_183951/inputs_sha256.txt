@@ -1,0 +1,8 @@
+# inputs (sha256)  —  for verifying a server re-run
+# file  bytes  sha256
+$DRP_ROOT/results/xs_localfloor_boot_20261211/CTRPv2_to_CCLE.json  6484  79479aa4c2eebd138e1179d68f1d3f33a6d039696cc019f7e33a2874a46a5112
+$DRP_ROOT/results/xs_localfloor_boot_20261211/CTRPv2_to_GDSC1.json  6469  1a77e6fef165586c750d83e574fc103ed59a913e64c73806282107d4c833ec19
+$DRP_ROOT/results/xs_localfloor_boot_20261211/CTRPv2_to_GDSC2.json  6480  e54d4157628661c8d74aaa278a0bd49aaff682629de93e0854c91151c7bf7614
+$DRP_ROOT/results/xs_localfloor_boot_20261211/GDSC1_to_GDSC2.json  6474  e879c92828ad3a53ce0fecb7d1d07829244c46c5dfd7732cf6486996fd51089e
+$DRP_ROOT/results/xs_localfloor_boot_20261211/GDSC2_to_GDSC1.json  6458  41538d4e3c861bdd7544eba330e7936419f4d9a32f146be0c2a2194af246bb84
+$DRP_ROOT/scripts/30_xs_calibrated_transfer.py  30646  3a28acd9c9b6670ecf3506f53bea89a7912d84ddf573a55a4a91aeaeb9197d2f
